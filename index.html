@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>كوكب القيم — أثرُ لُقمةٍ في ظلالِ البستان</title>
+  <meta name="description" content="تطبيق كوكب القيم التفاعلي لسرد القصص المصورة — إعداد وتطوير: ساجد صاحب أحمد" />
+  <meta name="theme-color" content="#3b5246" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="كوكب القيم" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%233b5246'/%3E%3Ccircle cx='96' cy='96' r='54' fill='none' stroke='%23f7f4ee' stroke-width='10'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #f7f4ee;
+      --bg-card: #fffdf9;
+      --ink-main: #1f1e1c;
+      --ink-muted: #5f5b53;
+      --accent-green: #3b5246;
+      --accent-gold: #a67c37;
+      --border-soft: rgba(31, 30, 28, 0.12);
+      --shadow-soft: 0 14px 36px rgba(31, 30, 28, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: 'Cairo', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 244, 238, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--border-soft); background: var(--bg-card);
+      color: var(--ink-main); font-size: 1.15rem; cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .topbar-title { font-weight: 800; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chip-btn {
+      border: 1px solid var(--border-soft); background: var(--bg-card); color: var(--ink-main);
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; padding: 8px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+
+    .progress-track { height: 4px; background: rgba(59, 82, 70, 0.12); }
+    .progress-fill { height: 100%; background: var(--accent-green); width: 14%; transition: width 0.3s ease; }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 19, 17, 0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 60; display: flex; justify-content: flex-start;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      width: min(92vw, 390px); height: 100%; background: var(--bg-card);
+      display: flex; flex-direction: column; box-shadow: 12px 0 40px rgba(0,0,0,0.16);
+      transform: translateX(100%); transition: transform 0.28s ease;
+    }
+    .drawer-backdrop.open .drawer { transform: translateX(0); }
+
+    .drawer-head { padding: 18px 20px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .drawer-head h2 { font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
+    .drawer-head p { font-size: 0.86rem; color: var(--ink-muted); margin-top: 2px; }
+    .close-btn { background: transparent; border: none; font-size: 1.35rem; color: var(--ink-main); cursor: pointer; padding: 4px 8px; }
+
+    .drawer-list { flex: 1; overflow-y: auto; padding: 12px 14px 20px; }
+    .chapter-heading { font-size: 0.86rem; font-weight: 800; color: var(--accent-gold); margin: 16px 8px 8px; }
+    .chapter-heading:first-child { margin-top: 4px; }
+
+    .scene-item {
+      width: 100%; border: none; background: transparent; font-family: inherit; text-align: right;
+      padding: 12px 14px; border-radius: 12px; display: flex; align-items: center; gap: 14px;
+      cursor: pointer; color: var(--ink-main); font-size: 1rem; font-weight: 700; transition: background 0.18s ease;
+    }
+    .scene-item:hover { background: rgba(31, 30, 28, 0.05); }
+    .scene-item .num { color: var(--ink-muted); font-size: 0.92rem; min-width: 18px; text-align: center; }
+    .scene-item.active { background: var(--ink-main); color: #ffffff; }
+    .scene-item.active .num { color: rgba(255, 255, 255, 0.85); }
+
+    .drawer-foot {
+      padding: 14px 16px 18px; border-top: 1px solid var(--border-soft); background: var(--bg-paper);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .install-cta {
+      width: 100%; border: none; border-radius: 12px; background: var(--accent-green); color: #fff;
+      font-family: inherit; font-size: 0.98rem; font-weight: 800; padding: 13px 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 16px rgba(59, 82, 70, 0.25);
+    }
+    .credit-line { text-align: center; font-size: 0.8rem; color: var(--ink-muted); }
+
+    .reader { max-width: 780px; margin: 24px auto 56px; padding: 0 16px; }
+    .story-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-soft); }
+    .art-box { background: #ece5d8; aspect-ratio: 16 / 9; display: grid; place-items: center; }
+    .art-box svg { width: 100%; height: 100%; display: block; }
+    .story-body { padding: 24px 22px 26px; }
+    .meta-tag { font-size: 0.82rem; font-weight: 700; color: var(--accent-gold); margin-bottom: 6px; }
+    .scene-heading { font-family: 'Amiri', serif; font-size: clamp(1.55rem, 3.5vw, 2.1rem); color: var(--ink-main); margin-bottom: 12px; }
+    .scene-prose { font-family: 'Amiri', serif; font-size: 1.22rem; line-height: 2; color: #2c2a27; }
+    .reader-bar { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--border-soft); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .btn { border: 1px solid var(--border-soft); background: var(--bg-paper); color: var(--ink-main); font-family: inherit; font-weight: 700; font-size: 0.9rem; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+    .btn-dark { background: var(--ink-main); color: #fff; border-color: var(--ink-main); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 19, 17, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--bg-card); border-radius: 20px; max-width: 460px; width: 100%; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.25); }
+    .modal h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--accent-green); }
+    .modal ol { padding-right: 18px; margin: 10px 0 16px; line-height: 1.8; font-size: 0.9rem; color: var(--ink-muted); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--ink-main); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; opacity: 0; transition: all 0.28s ease; z-index: 120; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-right">
+      <button class="icon-btn" id="openDrawer" aria-label="فهرس كوكب القيم">☰</button>
+      <div class="topbar-title">كوكب القيم - أثر لقمة في ظلال البستان</div>
+    </div>
+    <button class="chip-btn" id="btnSpeak">🔊 استمع</button>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <aside class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-label="فهرس كوكب القيم">
+      <div class="drawer-head">
+        <div>
+          <h2>فهرس كوكب القيم</h2>
+          <p>أثرُ لُقمةٍ في ظلالِ البستان</p>
+        </div>
+        <button class="close-btn" id="closeDrawer" aria-label="إغلاق الفهرس">✕</button>
+      </div>
+      <div class="drawer-list" id="drawerList"></div>
+      <div class="drawer-foot">
+        <button class="install-cta" id="btnInstall">⬇ تثبيت كوكب القيم على الموبايل</button>
+        <div class="credit-line">إعداد وتطوير: ساجد صاحب أحمد</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="reader">
+    <article class="story-card" id="storyCard">
+      <div class="art-box" id="artBox"></div>
+      <div class="story-body">
+        <div class="meta-tag" id="metaTag"></div>
+        <h1 class="scene-heading" id="sceneHeading"></h1>
+        <p class="scene-prose" id="sceneProse"></p>
+        <div class="reader-bar">
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="btnPrev">السابق</button>
+            <button class="btn btn-dark" id="btnNext">التالي</button>
+          </div>
+          <span style="font-size:0.82rem; color:var(--ink-muted);">نسخة PWA جاهزة للنشر</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal">
+      <h3>تثبيت «كوكب القيم» على جهازك</h3>
+      <p style="font-size:0.9rem; color:#3a3732;">لتثبيت التطبيق كأيقونة رسمية:</p>
+      <ol>
+        <li><strong>Android (Chrome):</strong> افتح الرابط عبر HTTPS ثم اختر من القائمة (⋮) <em>تثبيت التطبيق / إضافة إلى الشاشة الرئيسية</em>.</li>
+        <li><strong>iPhone (Safari):</strong> اضغط زر المشاركة ثم <em>إضافة إلى الصفحة الرئيسية</em>.</li>
+        <li><strong>الكمبيوتر:</strong> اضغط أيقونة التثبيت في شريط العنوان.</li>
+      </ol>
+      <div class="modal-actions">
+        <button class="btn btn-dark" id="closeModal">حسناً</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const chapters = [
+      {
+        title: "الفصل الأول: بداية الألفة",
+        scenes: [
+          { num: "١", title: "همسةُ الفجر الأولى", text: "مع أول خيطٍ للضوء يتسلل بين أغصان البستان، حمل وعاءً نظيفاً وقطراتٍ من الماء الصافي، ليبدأ يوماً يكتبه بالرحمة قبل الكلمات." },
+          { num: "٢", title: "الزائرة الصامتة", text: "عند طرف السور القديم وقفت قطةٌ صغيرة تترقب بحذر؛ لم تقترب فوراً، لكنها شعرت أن في المكان أماناً لا يشبه الضجيج." }
+        ]
+      },
+      {
+        title: "الفصل الثاني: مائدةُ الرحمة",
+        scenes: [
+          { num: "٣", title: "إناءُ الماء البارد", text: "وضع الماء في الظل بعيداً عن وهج الشمس، فالمخلوقات الصغيرة تعرف قيمة قطرةٍ تروي عطشها في ساعةٍ قاسية." },
+          { num: "٤", title: "مشاركةٌ بلا حدود", text: "قَسّم اللقمة بهدوء دون استعجال؛ فالعطاء الحقيقي لا ينقص ما في اليد، بل يبارك الوقت ويمنح القلب سكينة." },
+          { num: "٥", title: "لغةُ العيون", text: "حين تلتقي النظرات بلا خوف، يدرك الإنسان أن الرفق لغةٌ عالمية يفهمها كل كائنٍ حي دون حاجةٍ إلى ترجمة." }
+        ]
+      },
+      {
+        title: "الفصل الثالث: أثرٌ لا يزول",
+        scenes: [
+          { num: "٦", title: "حكايةٌ تتسع", text: "شيئاً فشيئاً صار البستان موعداً يومياً للعصافير والمارة؛ فالمعروف الصغير يجرّ وراءه معروفاً أكبر." },
+          { num: "٧", title: "أثرُ اللقمة", text: "قد يمضي اليوم وتخفت الأصوات، لكن أثر اللقمة الطيبة يبقى حياً في ذاكرة المكان وفي طمأنينة من قدّمها." }
+        ]
+      }
+    ];
+
+    const flatScenes = [];
+    chapters.forEach((ch) => ch.scenes.forEach((sc) => flatScenes.push({ ...sc, chapter: ch.title })));
+
+    const savedIdx = Number(localStorage.getItem("kawkab_scene_idx") || 0);
+    let current = Number.isFinite(savedIdx) && savedIdx >= 0 && savedIdx < flatScenes.length ? savedIdx : 0;
+
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerList = document.getElementById("drawerList");
+
+    function buildDrawer() {
+      drawerList.innerHTML = "";
+      let globalIdx = 0;
+      chapters.forEach((ch) => {
+        const heading = document.createElement("div");
+        heading.className = "chapter-heading";
+        heading.textContent = ch.title;
+        drawerList.appendChild(heading);
+
+        ch.scenes.forEach((sc) => {
+          const idx = globalIdx++;
+          const btn = document.createElement("button");
+          btn.className = "scene-item" + (idx === current ? " active" : "");
+          btn.innerHTML = `<span class="num">${sc.num}</span><span>${sc.title}</span>`;
+          btn.addEventListener("click", () => { current = idx; render(); closeDrawer(); });
+          drawerList.appendChild(btn);
+        });
+      });
+    }
+
+    function svgForScene(idx) {
+      const palettes = [
+        ["#e8dfd0", "#3b5246", "#d8a857"],
+        ["#dfe7e1", "#2f483d", "#b88a44"],
+        ["#efe5d4", "#4a6355", "#c49345"]
+      ];
+      const [bg, fg, sun] = palettes[idx % palettes.length];
+      return `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="450" fill="${bg}"/>
+        <circle cx="640" cy="115" r="56" fill="${sun}" opacity="0.8"/>
+        <path d="M0 320 Q220 265 450 315 T800 295 L800 450 L0 450Z" fill="${fg}" opacity="0.88"/>
+        <path d="M0 365 Q280 330 540 365 T800 350 L800 450 L0 450Z" fill="${fg}"/>
+      </svg>`;
+    }
+
+    function render() {
+      const sc = flatScenes[current];
+      localStorage.setItem("kawkab_scene_idx", String(current));
+      document.getElementById("metaTag").textContent = `${sc.chapter} · المشهد ${sc.num} من ${flatScenes.length}`;
+      document.getElementById("sceneHeading").textContent = sc.title;
+      document.getElementById("sceneProse").textContent = sc.text;
+      document.getElementById("artBox").innerHTML = svgForScene(current);
+      document.getElementById("progressFill").style.width = `${((current + 1) / flatScenes.length) * 100}%`;
+      document.getElementById("btnPrev").disabled = current === 0;
+      document.getElementById("btnNext").disabled = current === flatScenes.length - 1;
+      buildDrawer();
+    }
+
+    function openDrawer() { drawerBackdrop.classList.add("open"); drawerBackdrop.setAttribute("aria-hidden", "false"); }
+    function closeDrawer() { drawerBackdrop.classList.remove("open"); drawerBackdrop.setAttribute("aria-hidden", "true"); }
+
+    document.getElementById("openDrawer").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", (e) => { if (e.target === drawerBackdrop) closeDrawer(); });
+    document.getElementById("btnPrev").addEventListener("click", () => { if (current > 0) { current--; render(); } });
+    document.getElementById("btnNext").addEventListener("click", () => { if (current < flatScenes.length - 1) { current++; render(); } });
+
+    document.getElementById("btnSpeak").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return showToast("المتصفح لا يدعم القراءة الصوتية");
+      window.speechSynthesis.cancel();
+      const sc = flatScenes[current];
+      const u = new SpeechSynthesisUtterance(`${sc.title}. ${sc.text}`);
+      u.lang = "ar-SA";
+      window.speechSynthesis.speak(u);
+      showToast("جاري قراءة المشهد...");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const installModal = document.getElementById("installModal");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("btnInstall").textContent = "⬇ تثبيت التطبيق الآن";
+    });
+    document.getElementById("btnInstall").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        installModal.classList.add("open");
+      }
+    });
+    document.getElementById("closeModal").addEventListener("click", () => installModal.classList.remove("open"));
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    render();
+  </script>
+</body>
+</html>

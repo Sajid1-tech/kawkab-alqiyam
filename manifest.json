@@ -1,0 +1,26 @@
+{
+  "name": "كوكب القيم — أثرُ لُقمةٍ في ظلالِ البستان",
+  "short_name": "كوكب القيم",
+  "description": "تطبيق كوكب القيم التفاعلي لسرد القصص المصورة — إعداد وتطوير: ساجد صاحب أحمد",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#3b5246",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%233b5246'/%3E%3Ccircle cx='96' cy='96' r='54' fill='none' stroke='%23f7f4ee' stroke-width='10'/%3E%3Cpath d='M96 62v68M68 88c14 0 28-14 28-28 0 14 14 28 28 28' fill='none' stroke='%23d8a857' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%233b5246'/%3E%3Ccircle cx='256' cy='256' r='144' fill='none' stroke='%23f7f4ee' stroke-width='26'/%3E%3Cpath d='M256 164v184M182 234c38 0 74-38 74-74 0 36 36 74 74 74' fill='none' stroke='%23d8a857' stroke-width='26' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
