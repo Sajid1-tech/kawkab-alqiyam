@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kawkab-alqiyam-v2';
+const CACHE_NAME = 'kawkab-alqiyam-v3';
 const ASSETS = [
   './',
   './index.html',
