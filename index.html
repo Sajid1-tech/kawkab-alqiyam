@@ -531,7 +531,7 @@
             <button type="button" id="openDrawerBtn" class="mobile-only">☰ الفهرس</button>
             <div class="brand">
               <h1>كوكب القيم</h1>
-              <p>إعداد وتطوير: ساجد صاحب أحمد</p>
+              <p>إعداد وتطوير: ساجد صاحب أحمد • v3.2</p>
             </div>
           </div>
           <div class="header-actions">
@@ -650,10 +650,10 @@
 
         <div class="field">
           <label>قوالب جاهزة سريعة</label>
-          <div class="sticker-row">
-            <button type="button" class="sticker-btn" onclick="applyTemplate('wisdom')">قالب حكمة وعبرة</button>
-            <button type="button" class="sticker-btn" onclick="applyTemplate('leadership')">قالب قيادة ومواقف</button>
-            <button type="button" class="sticker-btn" onclick="applyTemplate('family')">قالب عائلي هادئ</button>
+          <div class="sticker-row" id="templatePicker">
+            <button type="button" class="sticker-btn" data-tpl="wisdom">قالب حكمة وعبرة</button>
+            <button type="button" class="sticker-btn" data-tpl="leadership">قالب قيادة ومواقف</button>
+            <button type="button" class="sticker-btn" data-tpl="family">قالب عائلي هادئ</button>
           </div>
         </div>
 
@@ -1575,7 +1575,7 @@
           <div style="display:flex;gap:8px;align-items:center;">
             <strong style="font-size:0.84rem;color:var(--accent);">فصل ${i + 1}</strong>
             <input type="text" value="${ch.stage}" placeholder="عنوان الفصل" oninput="builderChapters[${i}].stage = this.value" style="flex:1;" />
-            ${builderChapters.length > 1 ? `<button type="button" onclick="removeChapter(${i})">حذف</button>` : ""}
+            ${builderChapters.length > 1 ? `<button type="button" data-remove-ch="${i}">حذف</button>` : ""}
           </div>
           <textarea rows="2" placeholder="نص الفصل..." oninput="builderChapters[${i}].narration = this.value">${ch.narration}</textarea>
           <input type="text" value="${ch.visual_description}" placeholder="وصف المشهد البصري (اختياري)" oninput="builderChapters[${i}].visual_description = this.value" />
@@ -1706,6 +1706,14 @@
       showToast("تم نسخ القصة كاملة");
     });
 
+    document.getElementById("templatePicker").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tpl]");
+      if (btn) applyTemplate(btn.dataset.tpl);
+    });
+    document.getElementById("builderChapters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-ch]");
+      if (btn) removeChapter(Number(btn.dataset.removeCh));
+    });
     document.getElementById("openBuilderBtn").addEventListener("click", () => { renderStickerPicker(); renderBuilderChapters(); builderModal.classList.add("open"); });
     document.getElementById("closeBuilderBtn").addEventListener("click", () => builderModal.classList.remove("open"));
     document.getElementById("addChapterBtn").addEventListener("click", () => { builderChapters.push({ stage: `فصل ${builderChapters.length + 1}`, narration: "", visual_description: "" }); renderBuilderChapters(); });
@@ -1714,7 +1722,21 @@
     renderGrid();
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+      window.addEventListener("load", async () => {
+        try {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          const swFlag = "kawkab_sw_reset_v32";
+          if (!sessionStorage.getItem(swFlag) && regs.length) {
+            sessionStorage.setItem(swFlag, "1");
+            await Promise.all(regs.map(r => r.unregister()));
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+            location.reload();
+            return;
+          }
+          await navigator.serviceWorker.register("./sw.js?v=3.2");
+        } catch (_) {}
+      });
     }
   </script>
 </body>
