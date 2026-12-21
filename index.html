@@ -28,11 +28,7 @@
       color: var(--text);
       min-height: 100vh;
     }
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
-    /* الفهرس الجانبي */
+    .app-shell { display: flex; min-height: 100vh; }
     .drawer {
       width: var(--drawer-w);
       flex-shrink: 0;
@@ -56,12 +52,7 @@
     }
     .drawer-header h2 { margin: 0; font-size: 1rem; color: #5eead4; }
     .index-group { margin-bottom: 14px; }
-    .index-cat {
-      font-size: 0.78rem;
-      color: #fcd34d;
-      font-weight: 700;
-      margin: 8px 0 6px;
-    }
+    .index-cat { font-size: 0.78rem; color: #fcd34d; font-weight: 700; margin: 8px 0 6px; }
     .index-item {
       display: block;
       width: 100%;
@@ -80,14 +71,7 @@
       border-color: rgba(94, 234, 212, 0.35);
       color: #fff;
     }
-
-    /* المحتوى الرئيسي */
-    .main-col {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     header {
       position: sticky;
       top: 0;
@@ -104,19 +88,10 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
     .brand h1 { margin: 0; font-size: 1.2rem; }
     .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .badge {
       background: var(--accent-soft);
       color: #5eead4;
@@ -126,12 +101,7 @@
       font-size: 0.8rem;
       font-weight: 700;
     }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     input, select, button {
       background: var(--surface);
       color: var(--text);
@@ -150,7 +120,6 @@
       border-color: var(--accent);
       font-weight: 700;
     }
-    /* شرائح الفئات */
     .cat-chips {
       display: flex;
       gap: 8px;
@@ -174,7 +143,6 @@
       border-color: var(--accent);
       font-weight: 700;
     }
-
     main { padding: 20px 18px 56px; max-width: 1180px; width: 100%; margin: 0 auto; }
     .grid {
       display: grid;
@@ -209,13 +177,7 @@
     }
     .card h2 { margin: 0; font-size: 1.08rem; }
     .moral { margin: 0; font-size: 0.88rem; color: #d1e3e1; line-height: 1.65; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 8px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
     .actions button.primary {
       flex: 1 1 140px;
       background: var(--accent);
@@ -224,11 +186,11 @@
       font-weight: 700;
     }
 
-    /* نافذة الاستوديو */
+    /* نافذة الاستوديو بأسلوب Optimai Story */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -238,7 +200,7 @@
     .modal.open { display: flex; }
     .studio {
       width: 100%;
-      max-width: 760px;
+      max-width: 820px;
       max-height: 92vh;
       overflow-y: auto;
       background: #0d191c;
@@ -265,11 +227,33 @@
       border-radius: 14px;
       padding: 10px 12px;
     }
-    .audio-status {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-right: auto;
+    .audio-status { font-size: 0.82rem; color: var(--muted); margin-right: auto; }
+
+    /* شريط المشاهد المصغرة (Storyboard Strip) */
+    .storyboard-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
     }
+    .scene-tab {
+      text-align: right;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .scene-tab .num { font-size: 0.74rem; color: var(--muted); }
+    .scene-tab .lbl { font-size: 0.82rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .scene-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .scene-tab.active .num { color: #5eead4; }
+
     .scene-box {
       margin-top: 12px;
       background: var(--surface);
@@ -287,6 +271,32 @@
       font-size: 0.86rem;
       color: #fde68a;
     }
+    .all-scenes-box {
+      margin-top: 14px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+    }
+    .all-scenes-title {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .scenes-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .scene-mini {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+    .scene-mini.active { border-color: var(--accent); }
+    .scene-mini .head { font-size: 0.78rem; color: #5eead4; font-weight: 700; margin-bottom: 4px; }
+    .scene-mini .txt { font-size: 0.84rem; color: var(--text); line-height: 1.55; margin: 0; }
     .moral-box {
       margin-top: 12px;
       padding: 12px 14px;
@@ -304,12 +314,7 @@
       gap: 10px;
       margin-top: 14px;
     }
-    .counter-ltr {
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .counter-ltr { direction: ltr; unicode-bidi: isolate; font-weight: 700; color: var(--text); }
     .toast {
       position: fixed;
       bottom: 18px;
@@ -327,7 +332,6 @@
       z-index: 90;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
     .mobile-only { display: none; }
     .backdrop { display: none; }
 
@@ -348,13 +352,13 @@
         background: rgba(0,0,0,0.6);
         z-index: 25;
       }
+      .storyboard-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
   <div class="backdrop" id="drawerBackdrop"></div>
   <div class="app-shell">
-    <!-- الفهرس الجانبي -->
     <aside class="drawer" id="indexDrawer" aria-label="فهرس القصص">
       <div class="drawer-header">
         <h2>فهرس كوكب القيم</h2>
@@ -363,7 +367,6 @@
       <div id="indexList"></div>
     </aside>
 
-    <!-- المحتوى الرئيسي -->
     <div class="main-col">
       <header>
         <div class="top-bar">
@@ -371,7 +374,7 @@
             <button type="button" id="openDrawerBtn" class="mobile-only">☰ الفهرس</button>
             <div class="brand">
               <h1>كوكب القيم — استوديو القصص</h1>
-              <p>إعداد وتطوير: ساجد صاحب أحمد • الإصدار v2.1 (قراءة صوتية + فهرس + فئات)</p>
+              <p>إعداد وتطوير: ساجد صاحب أحمد</p>
             </div>
           </div>
           <div class="pills">
@@ -397,7 +400,6 @@
     </div>
   </div>
 
-  <!-- نافذة الاستوديو -->
   <div class="modal" id="studioModal" role="dialog" aria-modal="true">
     <div class="studio">
       <div class="studio-top">
@@ -408,7 +410,6 @@
         <button id="closeModalBtn" type="button">إغلاق ✕</button>
       </div>
 
-      <!-- شريط القراءة الصوتية والتحكم -->
       <div class="audio-bar">
         <button type="button" id="playAudioBtn" class="active">▶ قراءة صوتية</button>
         <button type="button" id="stopAudioBtn">⏹ إيقاف</button>
@@ -421,10 +422,19 @@
         <span class="audio-status" id="audioStatus">جاهز للقراءة</span>
       </div>
 
+      <!-- شريط اختيار المشاهد (Optimai Story) -->
+      <div class="storyboard-strip" id="storyboardStrip"></div>
+
       <div class="scene-box">
         <div class="scene-stage" id="sceneStage"></div>
         <p class="scene-narration" id="sceneNarration"></p>
         <div class="scene-visual" id="sceneVisual"></div>
+      </div>
+
+      <!-- عرض جميع مشاهد القصة دفعة واحدة -->
+      <div class="all-scenes-box">
+        <div class="all-scenes-title">جميع مشاهد القصة (اضغط على أي مشهد للانتقال إليه)</div>
+        <div class="scenes-list" id="allScenesList"></div>
       </div>
 
       <div class="moral-box" id="modalMoral"></div>
@@ -958,7 +968,7 @@
     "moral": "ابدأ بما هو متاح اليوم؛ التحسين يأتي بعد الحركة لا قبلها."
   }
 ];
-    const STORAGE_FAV_KEY = "kawkab_qiyam_favs_v21";
+    const STORAGE_FAV_KEY = "kawkab_qiyam_favs_v22";
 
     let state = {
       search: "",
@@ -986,6 +996,8 @@
     const playAudioBtn = document.getElementById("playAudioBtn");
     const autoAdvanceBtn = document.getElementById("autoAdvanceBtn");
     const speechRateSelect = document.getElementById("speechRateSelect");
+    const storyboardStrip = document.getElementById("storyboardStrip");
+    const allScenesList = document.getElementById("allScenesList");
 
     function fmtNum(n) {
       if (!state.arabicDigits) return String(n);
@@ -1062,21 +1074,12 @@
       });
     }
 
-    function openDrawer() {
-      drawer.classList.add("open");
-      backdrop.classList.add("open");
-    }
-    function closeDrawer() {
-      drawer.classList.remove("open");
-      backdrop.classList.remove("open");
-    }
+    function openDrawer() { drawer.classList.add("open"); backdrop.classList.add("open"); }
+    function closeDrawer() { drawer.classList.remove("open"); backdrop.classList.remove("open"); }
 
     function toggleFav(id) {
-      if (state.favorites.includes(id)) {
-        state.favorites = state.favorites.filter(x => x !== id);
-      } else {
-        state.favorites.push(id);
-      }
+      if (state.favorites.includes(id)) state.favorites = state.favorites.filter(x => x !== id);
+      else state.favorites.push(id);
       localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(state.favorites));
       renderGrid();
       showToast(state.favorites.includes(id) ? "أُضيفت إلى المفضلة" : "أُزيلت من المفضلة");
@@ -1118,9 +1121,7 @@
     }
 
     function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       state.isSpeaking = false;
       playAudioBtn.textContent = "▶ قراءة صوتية";
       audioStatus.textContent = "متوقف";
@@ -1169,8 +1170,6 @@
     }
 
     function quickSpeak(id) {
-      const story = KAWKAB_STORIES_V2.find(s => s.id === id);
-      if (!story) return;
       openStudio(id);
       setTimeout(() => speakCurrentScene(), 120);
     }
@@ -1188,6 +1187,14 @@
       modal.classList.add("open");
     }
 
+    function selectScene(idx) {
+      const story = state.activeStory;
+      if (!story || idx < 0 || idx >= story.scenes.length) return;
+      state.sceneIndex = idx;
+      renderScene();
+      if (state.isSpeaking) speakCurrentScene();
+    }
+
     function renderScene() {
       const story = state.activeStory;
       if (!story) return;
@@ -1198,6 +1205,20 @@
       document.getElementById("sceneCounter").textContent = `${fmtNum(state.sceneIndex + 1)} / ${fmtNum(story.scenes.length)}`;
       document.getElementById("prevSceneBtn").disabled = state.sceneIndex === 0;
       document.getElementById("nextSceneBtn").disabled = state.sceneIndex === story.scenes.length - 1;
+
+      storyboardStrip.innerHTML = story.scenes.map((item, idx) => `
+        <button type="button" class="scene-tab ${idx === state.sceneIndex ? "active" : ""}" onclick="selectScene(${idx})">
+          <span class="num">مشهد ${fmtNum(item.scene_number)}</span>
+          <span class="lbl">${item.stage}</span>
+        </button>
+      `).join("");
+
+      allScenesList.innerHTML = story.scenes.map((item, idx) => `
+        <div class="scene-mini ${idx === state.sceneIndex ? "active" : ""}" onclick="selectScene(${idx})">
+          <div class="head">${fmtNum(item.scene_number)}. ${item.stage}</div>
+          <p class="txt">${item.narration}</p>
+        </div>
+      `).join("");
     }
 
     playAudioBtn.addEventListener("click", () => {
@@ -1211,20 +1232,8 @@
       showToast(state.autoAdvance ? "تم تفعيل الانتقال التلقائي" : "تم إيقاف الانتقال التلقائي");
     });
 
-    document.getElementById("prevSceneBtn").addEventListener("click", () => {
-      if (state.sceneIndex > 0) {
-        state.sceneIndex--;
-        renderScene();
-        if (state.isSpeaking) speakCurrentScene();
-      }
-    });
-    document.getElementById("nextSceneBtn").addEventListener("click", () => {
-      if (state.activeStory && state.sceneIndex < state.activeStory.scenes.length - 1) {
-        state.sceneIndex++;
-        renderScene();
-        if (state.isSpeaking) speakCurrentScene();
-      }
-    });
+    document.getElementById("prevSceneBtn").addEventListener("click", () => selectScene(state.sceneIndex - 1));
+    document.getElementById("nextSceneBtn").addEventListener("click", () => selectScene(state.sceneIndex + 1));
 
     document.getElementById("copySceneBtn").addEventListener("click", () => {
       const story = state.activeStory;
@@ -1246,16 +1255,8 @@
       showToast("تم نسخ القصة كاملة");
     });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      stopSpeech();
-      modal.classList.remove("open");
-    });
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        stopSpeech();
-        modal.classList.remove("open");
-      }
-    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => { stopSpeech(); modal.classList.remove("open"); });
+    modal.addEventListener("click", (e) => { if (e.target === modal) { stopSpeech(); modal.classList.remove("open"); } });
 
     document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
