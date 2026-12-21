@@ -17,9 +17,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) =>
         Promise.all(
-          keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
+          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
         )
       )
       .then(() => self.clients.claim())
@@ -33,7 +31,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network First لصفحات التنقل لضمان وصول أحدث نسخة من index.html
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -49,7 +46,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache First مع تحديث في الخلفية لباقي الملفات الثابتة
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)
