@@ -1311,18 +1311,28 @@
       document.getElementById("statsBadge").textContent = `${stories.length} قصة • ${cats.length} فئات`;
 
       const chips = document.getElementById("categoryChips");
-      chips.innerHTML = ["ALL", ...cats].map(c =>
-        `<button type="button" class="chip ${state.category === c ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c === "ALL" ? "الكل" : c}</button>`
+      chips.innerHTML = ["ALL", ...cats].map((c, idx) =>
+        `<button type="button" class="chip ${state.category === c ? "active" : ""}" data-cat-idx="${idx}">${c === "ALL" ? "الكل" : c}</button>`
       ).join("");
+      const allCatKeys = ["ALL", ...cats];
+      chips.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const catVal = allCatKeys[Number(btn.dataset.catIdx)] || "ALL";
+          setCategory(catVal);
+        });
+      });
 
       const indexList = document.getElementById("indexList");
       indexList.innerHTML = cats.map(c => {
         const items = stories.filter(s => s.category === c);
         return `
           <div class="idx-cat">${c}</div>
-          ${items.map(s => `<button type="button" class="idx-btn" onclick="openCover('${s.id}')">${s.title}</button>`).join("")}
+          ${items.map(s => `<button type="button" class="idx-btn" data-story-id="${s.id}">${s.title}</button>`).join("")}
         `;
       }).join("");
+      indexList.querySelectorAll(".idx-btn").forEach(btn => {
+        btn.addEventListener("click", () => openCover(btn.dataset.storyId));
+      });
     }
 
     function setCategory(cat) {
@@ -1367,14 +1377,20 @@
               <h2>${s.title}</h2>
               <p class="moral">${s.moral}</p>
               <div class="card-actions">
-                <button type="button" class="primary" onclick="openCover('${s.id}')">فتح القصة</button>
-                <button type="button" onclick="toggleFav('${s.id}')">${isFav ? "★" : "☆"}</button>
+                <button type="button" class="primary" data-open-id="${s.id}">فتح القصة</button>
+                <button type="button" data-fav-id="${s.id}">${isFav ? "★" : "☆"}</button>
               </div>
             </div>
           </article>
         `;
       }).join("");
     }
+    document.getElementById("storiesGrid").addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open-id]");
+      if (openBtn) { openCover(openBtn.dataset.openId); return; }
+      const favBtn = e.target.closest("[data-fav-id]");
+      if (favBtn) { toggleFav(favBtn.dataset.favId); }
+    });
 
     // غلاف القصة + الاستوديو
     const storyModal = document.getElementById("storyModal");
@@ -1428,11 +1444,14 @@
 
       const strip = document.getElementById("chaptersStrip");
       strip.innerHTML = s.scenes.map((item, idx) => `
-        <button type="button" class="ch-tab ${idx === state.sceneIndex ? "active" : ""}" onclick="selectScene(${idx})">
+        <button type="button" class="ch-tab ${idx === state.sceneIndex ? "active" : ""}" data-scene-idx="${idx}">
           <span class="c-num">فصل ${item.scene_number}</span>
           <span class="c-lbl">${item.stage}</span>
         </button>
       `).join("");
+      strip.querySelectorAll(".ch-tab").forEach(btn => {
+        btn.addEventListener("click", () => selectScene(Number(btn.dataset.sceneIdx)));
+      });
 
       const box = document.getElementById("sceneStageBox");
       box.style.animation = "none";
@@ -1498,9 +1517,13 @@
     ];
 
     function renderStickerPicker() {
-      document.getElementById("stickerPicker").innerHTML = STICKERS.map(st =>
-        `<button type="button" class="sticker-btn ${state.selectedSticker === st.id ? "active" : ""}" onclick="pickSticker('${st.id}')">${st.label}</button>`
+      const picker = document.getElementById("stickerPicker");
+      picker.innerHTML = STICKERS.map(st =>
+        `<button type="button" class="sticker-btn ${state.selectedSticker === st.id ? "active" : ""}" data-sticker="${st.id}">${st.label}</button>`
       ).join("");
+      picker.querySelectorAll(".sticker-btn").forEach(btn => {
+        btn.addEventListener("click", () => pickSticker(btn.dataset.sticker));
+      });
     }
     function pickSticker(id) { state.selectedSticker = id; renderStickerPicker(); }
 
