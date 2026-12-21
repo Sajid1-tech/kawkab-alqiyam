@@ -351,40 +351,83 @@
     .ch-tab.active { background: var(--accent-soft); border-color: var(--accent); }
     .ch-tab.active .c-num { color: var(--accent); }
 
-    /* مسرح الرسم المتحرك المصاحب للفصل */
+    /* مسرح الرسم المتحرك المصاحب للفصل (رسومات في الخلفية) */
     .scene-stage {
+      position: relative;
       margin-top: 14px;
-      border-radius: 16px;
+      min-height: 310px;
+      border-radius: 18px;
       border: 1px solid var(--border);
       overflow: hidden;
       background: var(--surface-2);
-      animation: sceneFade 0.35s ease;
+      display: flex;
+      align-items: flex-end;
+      animation: sceneFade 0.38s ease;
     }
     @keyframes sceneFade {
-      from { opacity: 0.35; transform: translateX(10px); }
+      from { opacity: 0.3; transform: translateX(12px); }
       to { opacity: 1; transform: translateX(0); }
     }
-    .scene-art {
-      height: 190px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, var(--accent-soft), var(--gold-soft));
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
+    @keyframes artDrift {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.04) translateY(-4px); }
     }
-    .scene-art img, .scene-art svg { width: 100%; height: 100%; object-fit: cover; }
-    .scene-content { padding: 16px 18px; }
-    .scene-label { font-size: 0.84rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
-    .scene-text { margin: 0; font-size: 1.09rem; line-height: 1.95; }
-    .scene-visual {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border-right: 3px solid var(--gold);
-      background: var(--gold-soft);
-      font-size: 0.85rem;
-      color: var(--text);
+    .scene-bg-art {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      animation: artDrift 9s ease-in-out infinite;
+    }
+    .scene-bg-art img, .scene-bg-art svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scene-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 14, 16, 0.14) 0%,
+        rgba(9, 14, 16, 0.45) 48%,
+        rgba(9, 14, 16, 0.86) 100%
+      );
+      pointer-events: none;
+    }
+    [data-theme="paper"] .scene-scrim,
+    [data-theme="sage"] .scene-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 253, 248, 0.08) 0%,
+        rgba(24, 32, 30, 0.36) 46%,
+        rgba(17, 24, 22, 0.84) 100%
+      );
+    }
+    .scene-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 20px 22px;
+      color: #f8faf9;
+    }
+    .scene-label {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .scene-text {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.98;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
     .moral-box {
       margin-top: 12px;
@@ -561,18 +604,17 @@
               <option value="1" selected>1.0x</option>
               <option value="1.15">1.15x</option>
             </select>
-            <button type="button" id="toggleVisualBtn">إخفاء/إظهار الوصف</button>
             <span class="audio-status" id="audioStatus">جاهز</span>
           </div>
 
           <div class="chapters-strip" id="chaptersStrip"></div>
 
           <div class="scene-stage" id="sceneStageBox">
-            <div class="scene-art" id="sceneArt"></div>
+            <div class="scene-bg-art" id="sceneArt"></div>
+            <div class="scene-scrim"></div>
             <div class="scene-content">
               <div class="scene-label" id="sceneLabel"></div>
               <p class="scene-text" id="sceneText"></p>
-              <div class="scene-visual" id="sceneVisual"></div>
             </div>
           </div>
 
@@ -1190,6 +1232,8 @@
     ];
 
     function getArtSvg(key = "lantern", sceneNum = 1) {
+      const stageAngle = ((sceneNum - 1) * 45) % 360;
+      const shiftX = ((sceneNum - 1) * 28) % 90;
       const hueShift = (sceneNum - 1) * 14;
       const palettes = {
         lantern: ["#1d6b61", "#d99b52", "#f6f1e7"],
@@ -1207,7 +1251,8 @@
           <circle cx="470" cy="70" r="28" fill="${c2}" opacity="0.5"/>
           <circle cx="210" cy="145" r="18" fill="${c3}" opacity="0.45"/>
           <circle cx="395" cy="150" r="20" fill="${c3}" opacity="0.4"/>
-          <path d="M0 190 Q150 155 300 185 T600 180 L600 220 L0 220 Z" fill="${c1}" opacity="0.35"/>
+          <path d="M0 190 Q150 155 300 185 T600 180 L600 220 L0 220 Z" fill="${c1}" opacity="0.42"/>
+          <polygon points="${80 + shiftX},0 ${170 + shiftX},0 ${120 + shiftX},220 ${30 + shiftX},220" fill="${c3}" opacity="0.12" transform="rotate(${stageAngle * 0.04} 300 110)"/>
         </svg>`;
       }
       if (key === "garden") {
@@ -1433,9 +1478,6 @@
       document.getElementById("sceneLabel").textContent = `الفصل ${sc.scene_number} — ${sc.stage}`;
       document.getElementById("sceneText").textContent = sc.narration;
 
-      const vis = document.getElementById("sceneVisual");
-      vis.textContent = sc.visual_description ? `المشهد البصري: ${sc.visual_description}` : "";
-      vis.style.display = (state.showVisual && sc.visual_description) ? "block" : "none";
 
       document.getElementById("readerMoral").innerHTML = `<strong>العبرة الختامية:</strong> ${s.moral}`;
       document.getElementById("sceneCounter").textContent = `${state.sceneIndex + 1} / ${s.scenes.length}`;
@@ -1651,7 +1693,6 @@
       e.target.classList.toggle("active", state.autoAdvance);
       showToast(state.autoAdvance ? "الانتقال التلقائي مفعّل" : "الانتقال التلقائي متوقف");
     });
-    document.getElementById("toggleVisualBtn").addEventListener("click", () => { state.showVisual = !state.showVisual; renderScene(); });
     document.getElementById("prevSceneBtn").addEventListener("click", () => selectScene(state.sceneIndex - 1));
     document.getElementById("nextSceneBtn").addEventListener("click", () => selectScene(state.sceneIndex + 1));
     document.getElementById("copySceneBtn").addEventListener("click", () => {
