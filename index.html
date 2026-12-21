@@ -2,1224 +2,883 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>كوكب القيم — استوديو الحكايات التفاعلي</title>
-  <meta name="description" content="منصة كوكب القيم التفاعلية للقصص القيمية — إعداد وتطوير: ساجد صاحب أحمد" />
-  <meta name="theme-color" content="#3b5246" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="كوكب القيم" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كوكب القيم — أثرُ لُقمةٍ في ظلالِ البستان</title>
   <link rel="manifest" href="./manifest.json" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-
+  <meta name="theme-color" content="#0f766e" />
   <style>
     :root {
-      --bg-paper: #f7f4ee;
-      --bg-card: #fffdf9;
-      --ink-main: #1f1e1c;
-      --ink-muted: #5f5b53;
-      --accent-green: #3b5246;
-      --accent-gold: #a67c37;
-      --border-soft: rgba(31, 30, 28, 0.12);
-      --shadow-soft: 0 14px 36px rgba(31, 30, 28, 0.08);
-      --font-scale: 1;
+      --bg: #0b1315;
+      --card: #132024;
+      --card-2: #192b30;
+      --text: #eef6f5;
+      --muted: #9fb4b2;
+      --accent: #14b8a6;
+      --accent-2: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
     }
-
-    body[data-theme="night"] {
-      --bg-paper: #161816;
-      --bg-card: #1f221f;
-      --ink-main: #f2efe8;
-      --ink-muted: #b5b0a4;
-      --accent-green: #6b8e78;
-      --accent-gold: #d5ab63;
-      --border-soft: rgba(242, 239, 232, 0.14);
-      --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.35);
-    }
-
-    body[data-theme="contrast"] {
-      --bg-paper: #ffffff;
-      --bg-card: #ffffff;
-      --ink-main: #000000;
-      --ink-muted: #222222;
-      --accent-green: #0b3b24;
-      --accent-gold: #6e4800;
-      --border-soft: rgba(0, 0, 0, 0.35);
-      --shadow-soft: none;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      min-height: 100dvh;
-      background: var(--bg-paper);
-      color: var(--ink-main);
-      font-family: 'Cairo', system-ui, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      transition: background 0.25s ease, color 0.25s ease;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #152a2e 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
     }
-
-    .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: var(--bg-paper);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 19, 21, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .brand {
+      display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .topbar-right { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-    .icon-btn {
-      width: 38px; height: 38px; border-radius: 12px;
-      border: 1px solid var(--border-soft); background: var(--bg-card);
-      color: var(--ink-main); font-size: 1.05rem; cursor: pointer;
-      display: grid; place-items: center; flex-shrink: 0;
+    .brand h1 { margin: 0; font-size: 1.25rem; color: #fff; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .badge {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
-    .topbar-title { font-weight: 800; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .chip-btn {
-      border: 1px solid var(--border-soft); background: var(--bg-card); color: var(--ink-main);
-      font-family: inherit; font-size: 0.8rem; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
     }
-    .chip-btn.primary { background: var(--accent-green); color: #fff; border-color: var(--accent-green); }
-    .chip-btn.owner-on { background: var(--accent-gold); color: #fff; border-color: var(--accent-gold); }
-
-    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
-
-    .hero {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: var(--shadow-soft);
-      margin-bottom: 18px;
-      display: flex; flex-direction: column; gap: 12px;
+    input, select, button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
     }
-    .hero h1 { font-family: 'Amiri', serif; font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--accent-green); }
-    .hero p { font-size: 0.95rem; color: var(--ink-muted); line-height: 1.7; }
-
-    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .age-pills { display: flex; gap: 6px; background: rgba(128,128,128,0.12); padding: 4px; border-radius: 999px; flex-wrap: wrap; }
-    .age-pill {
-      border: none; background: transparent; color: var(--ink-muted); font-family: inherit;
-      font-size: 0.82rem; font-weight: 700; padding: 6px 13px; border-radius: 999px; cursor: pointer;
+    input { flex: 1 1 220px; }
+    button { cursor: pointer; transition: 0.2s ease; }
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: var(--accent);
+      color: #06201d;
+      border-color: var(--accent);
+      font-weight: 700;
     }
-    .age-pill.active { background: var(--ink-main); color: var(--bg-card); }
-    .search-input {
-      flex: 1; min-width: 180px;
-      border: 1px solid var(--border-soft); background: var(--bg-paper); color: var(--ink-main);
-      font-family: inherit; font-size: 0.88rem; padding: 8px 14px; border-radius: 999px;
-    }
-
-    .stories-grid {
+    main { padding: 20px 18px 48px; }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
     }
-    .lib-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      display: flex; flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    .card {
+      background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .lib-card:hover { transform: translateY(-3px); }
-    .lib-cover {
-      height: 132px;
-      display: grid; place-items: center;
-      position: relative;
-      background: #e8dfd0;
-      overflow: hidden;
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
-    .lib-cover svg, .lib-cover img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-    .lib-cover-emoji { font-size: 3rem; position: relative; z-index: 2; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.22)); }
-    .lock-badge {
-      position: absolute; top: 10px; left: 10px; z-index: 3;
-      font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
-      background: rgba(0,0,0,0.62); color: #fff;
+    .cat {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      padding: 4px 9px;
+      border-radius: 999px;
     }
-    .lib-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .lib-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--accent-gold); font-weight: 700; }
-    .lib-title { font-family: 'Amiri', serif; font-size: 1.28rem; font-weight: 700; line-height: 1.35; }
-    .lib-desc { font-size: 0.84rem; color: var(--ink-muted); line-height: 1.55; flex: 1; }
-    .lib-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px dashed var(--border-soft); font-size: 0.78rem; color: var(--accent-green); font-weight: 700; gap: 6px; flex-wrap: wrap; }
-    .card-owner-actions { display: flex; gap: 4px; }
-    .mini-btn {
-      border: 1px solid var(--border-soft); background: var(--bg-paper); color: var(--ink-main);
-      font-family: inherit; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer;
+    .card h2 { margin: 0; font-size: 1.08rem; }
+    .moral {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.6;
     }
-    .mini-btn.danger { color: #9c2b23; border-color: rgba(156,43,35,0.3); background: #fff4f2; }
-
-    /* Story Reader View */
-    .reader-wrap { max-width: 820px; margin: 0 auto 60px; padding: 0 14px; display: none; }
-    .reader-wrap.active { display: block; }
-    .progress-track { height: 4px; background: rgba(59, 82, 70, 0.14); border-radius: 99px; margin: 10px 0 14px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--accent-green); width: 20%; transition: width 0.35s ease; }
-
-    .story-card {
-      background: var(--bg-card); border: 1px solid var(--border-soft);
-      border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-soft);
-      animation: fadeScene 0.3s ease;
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
     }
-    @keyframes fadeScene {
-      from { opacity: 0.35; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .actions button.primary {
+      flex: 1;
+      background: var(--accent);
+      color: #04211e;
+      border: none;
+      font-weight: 700;
     }
-    .art-box {
-      position: relative;
-      background: #ece5d8; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden;
-    }
-    .art-box svg, .art-box img.bg-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .sticker-overlay {
-      position: absolute; bottom: 14px; right: 14px;
-      display: flex; gap: 6px; flex-wrap: wrap; max-width: 88%; z-index: 4;
-    }
-    .sticker-chip {
-      font-size: 1.85rem; background: rgba(255,253,249,0.9);
-      border-radius: 14px; padding: 4px 8px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.16);
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .sticker-chip img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; }
-
-    .story-body { padding: 22px; }
-    .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .meta-tag { font-size: 0.82rem; font-weight: 700; color: var(--accent-gold); }
-    .age-badge {
-      font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
-      background: rgba(59, 82, 70, 0.14); color: var(--accent-green);
-    }
-    .scene-heading { font-family: 'Amiri', serif; font-size: calc(clamp(1.55rem, 3.5vw, 2.1rem) * var(--font-scale)); margin-bottom: 10px; }
-    .scene-prose { font-family: 'Amiri', serif; font-size: calc(1.24rem * var(--font-scale)); line-height: 2; }
-    .reflection-box {
-      margin-top: 14px; padding: 12px 14px; border-radius: 14px;
-      background: var(--bg-paper); border-right: 4px solid var(--accent-gold);
-      font-size: 0.92rem; color: var(--ink-muted);
-    }
-    .reader-bar {
-      margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border-soft);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    }
-    .btn {
-      border: 1px solid var(--border-soft); background: var(--bg-paper); color: var(--ink-main);
-      font-family: inherit; font-weight: 700; font-size: 0.84rem; padding: 8px 13px; border-radius: 999px; cursor: pointer;
-    }
-    .btn-dark { background: var(--ink-main); color: var(--bg-card); border-color: var(--ink-main); }
-    .btn-green { background: var(--accent-green); color: #fff; border-color: var(--accent-green); }
-    .btn-danger { background: #fff4f2; color: #9c2b23; border-color: rgba(156,43,35,0.25); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    /* Drawer */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(20, 19, 17, 0.48);
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 60; display: flex; justify-content: flex-start;
-    }
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-    .drawer {
-      width: min(92vw, 370px); height: 100%; background: var(--bg-card);
-      display: flex; flex-direction: column; box-shadow: 12px 0 40px rgba(0,0,0,0.2);
-      transform: translateX(100%); transition: transform 0.28s ease;
-    }
-    body[dir="ltr"] .drawer { transform: translateX(-100%); }
-    .drawer-backdrop.open .drawer { transform: translateX(0); }
-    .drawer-head { padding: 16px 18px; border-bottom: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center; }
-    .drawer-list { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .drawer-foot { padding: 12px 14px 16px; border-top: 1px solid var(--border-soft); background: var(--bg-paper); display: flex; flex-direction: column; gap: 8px; }
-    .credit-line { text-align: center; font-size: 0.78rem; color: var(--ink-muted); }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(20, 19, 17, 0.58);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90;
-    }
-    .modal-backdrop.open { display: flex; }
+    /* Studio Modal */
     .modal {
-      background: var(--bg-card); color: var(--ink-main); border-radius: 20px; max-width: 600px; width: 100%;
-      max-height: 92dvh; overflow-y: auto; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
-    .modal h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--accent-green); }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: var(--ink-muted); }
-    .field input, .field select, .field textarea {
-      width: 100%; border: 1px solid var(--border-soft); border-radius: 12px;
-      background: var(--bg-paper); color: var(--ink-main); font-family: inherit; font-size: 0.9rem; padding: 9px 12px;
+    .modal.open { display: flex; }
+    .studio {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0f1b1e;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 20px;
+      padding: 20px;
     }
-    .field textarea { min-height: 92px; resize: vertical; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
-
-    /* Libraries: 1000 Stickers & 1000 Backgrounds */
-    .picker-panel {
-      margin-top: 8px; padding: 10px; border-radius: 14px;
-      background: var(--bg-paper); border: 1px solid var(--border-soft);
+    .studio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
     }
-    .picker-toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
-    .picker-toolbar input, .picker-toolbar select { flex: 1; min-width: 120px; padding: 6px 10px; font-size: 0.82rem; }
-    .sticker-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-      gap: 6px; max-height: 220px; overflow-y: auto; padding: 4px;
+    .scene-box {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
     }
-    .sticker-btn {
-      font-size: 1.5rem; border: 1px solid transparent; background: var(--bg-card);
-      border-radius: 10px; padding: 6px; cursor: pointer; display: grid; place-items: center;
+    .scene-stage { color: #5eead4; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; }
+    .scene-narration { font-size: 1.05rem; line-height: 1.85; margin: 0 0 12px; }
+    .scene-visual {
+      background: rgba(0,0,0,0.28);
+      border-right: 3px solid var(--accent-2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #fde68a;
     }
-    .sticker-btn.selected { border-color: var(--accent-green); background: rgba(59, 82, 70, 0.16); }
-    .bg-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-      gap: 6px; max-height: 240px; overflow-y: auto; padding: 4px;
+    .studio-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
     }
-    .bg-thumb {
-      aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; cursor: pointer;
-      border: 2px solid transparent; position: relative; background: #e8dfd0;
-    }
-    .bg-thumb.selected { border-color: var(--accent-green); }
-    .bg-thumb svg { width: 100%; height: 100%; display: block; }
-    .bg-num {
-      position: absolute; bottom: 2px; right: 4px; font-size: 0.62rem; font-weight: 800;
-      background: rgba(0,0,0,0.55); color: #fff; padding: 1px 5px; border-radius: 6px;
-    }
-    .selected-stickers-bar { display: flex; gap: 6px; flex-wrap: wrap; min-height: 32px; align-items: center; margin-top: 6px; }
-    .url-row { display: flex; gap: 6px; margin-top: 8px; }
-    .url-row input { flex: 1; }
-
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: var(--ink-main); color: var(--bg-card); padding: 10px 18px; border-radius: 999px;
-      font-size: 0.86rem; opacity: 0; transition: all 0.28s ease; z-index: 120;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-    @media print {
-      .topbar, .progress-track, .drawer-backdrop, .modal-backdrop, .toast, .reader-bar, #libraryView { display: none !important; }
-      body { background: #fff; color: #000; }
-      .reader-wrap { display: block !important; margin: 0; padding: 0; max-width: 100%; }
-      .story-card { box-shadow: none; border: none; }
+    .moral-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      color: #ccfbf1;
+      font-size: 0.92rem;
     }
   </style>
 </head>
-<body data-theme="paper">
-
-  <header class="topbar">
-    <div class="topbar-right">
-      <button class="icon-btn" id="openDrawer" aria-label="القائمة">☰</button>
-      <div class="topbar-title" id="brandTitle">كوكب القيم</div>
-    </div>
-    <div class="topbar-actions">
-      <button class="chip-btn" id="btnBackLibrary" style="display:none;">← المكتبة</button>
-      <button class="chip-btn primary" id="openAddModal">+ اصنع قصتك</button>
-      <button class="chip-btn" id="btnLang">EN</button>
-      <button class="chip-btn" id="btnOwner">🔒 المالك</button>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div>
+          <h1>كوكب القيم — استوديو القصص</h1>
+          <p>إعداد وتطوير: ساجد صاحب أحمد • الإصدار v2.0 (أسلوب Optimai Story)</p>
+        </div>
+        <div class="badge" id="statsBadge">15 قصة كاملة • 5 فئات</div>
+      </div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="ابحث بعنوان قصة أو قيمة أو عبرة..." />
+        <select id="categorySelect">
+          <option value="ALL">كل الفئات</option>
+        </select>
+        <button id="favFilterBtn" type="button">المفضلة</button>
+      </div>
     </div>
   </header>
 
-  <!-- Library View -->
-  <section class="container" id="libraryView">
-    <div class="hero">
-      <h1 id="heroTitle">استوديو حكايات كوكب القيم</h1>
-      <p id="heroSub">مكتبة تفاعلية تضم 15 قصة أصلية وقصص المستخدمين، مع 1000 ملصق و1000 خلفية مرسومة وإمكانية الإضافة من الإنترنت.</p>
-      <div class="filter-row">
-        <div class="age-pills" role="group">
-          <button class="age-pill active" data-age="all">الكل</button>
-          <button class="age-pill" data-age="under18">دون 18</button>
-          <button class="age-pill" data-age="18plus">18 فما فوق</button>
-          <button class="age-pill" data-age="family">عائلية</button>
-          <button class="age-pill" data-age="users">قصص المستخدمين</button>
-        </div>
-        <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن قصة أو قيمة..." />
-      </div>
+  <main>
+    <div class="wrap">
+      <div class="grid" id="storiesGrid"></div>
     </div>
-
-    <div class="stories-grid" id="storiesGrid"></div>
-  </section>
-
-  <!-- Reader View -->
-  <main class="reader-wrap" id="readerView">
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <article class="story-card" id="storyCard">
-      <div class="art-box" id="artBox"></div>
-      <div class="story-body">
-        <div class="meta-row">
-          <div class="meta-tag" id="metaTag"></div>
-          <span class="age-badge" id="ageBadge"></span>
-        </div>
-        <h1 class="scene-heading" id="sceneHeading"></h1>
-        <p class="scene-prose" id="sceneProse"></p>
-        <div class="reflection-box" id="reflectionBox"></div>
-        <div class="reader-bar">
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn" id="btnPrev">السابق</button>
-            <button class="btn btn-dark" id="btnNext">التالي</button>
-            <button class="btn" id="btnSpeak">🔊 استمع</button>
-            <button class="btn btn-green" id="btnSavePng">🖼 PNG</button>
-            <button class="btn" id="btnPrint">🖨 طباعة</button>
-            <button class="btn" id="btnShare">📤 مشاركة</button>
-          </div>
-          <div style="display:flex; gap:6px;" id="sceneManageBtns">
-            <button class="btn" id="btnEditScene">تعديل</button>
-            <button class="btn btn-danger" id="btnDeleteScene">حذف</button>
-          </div>
-        </div>
-      </div>
-    </article>
   </main>
 
-  <!-- Drawer -->
-  <aside class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
-    <div class="drawer" role="dialog">
-      <div class="drawer-head">
+  <div class="modal" id="studioModal" role="dialog" aria-modal="true">
+    <div class="studio">
+      <div class="studio-top">
         <div>
-          <h2 style="font-size:1.1rem;">إعدادات كوكب القيم</h2>
-          <p style="font-size:0.8rem; color:var(--ink-muted);" id="ownerStatusText">وضع القارئ</p>
+          <div class="meta" id="modalMeta"></div>
+          <h2 id="modalTitle" style="margin:4px 0 0;"></h2>
         </div>
-        <button class="icon-btn" id="closeDrawer">✕</button>
+        <button id="closeModalBtn" type="button">إغلاق ✕</button>
       </div>
-      <div class="drawer-list">
-        <div style="font-size:0.82rem; font-weight:800; color:var(--accent-gold);">وضع القراءة</div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn" style="flex:1" onclick="setTheme('paper')">ورق</button>
-          <button class="btn" style="flex:1" onclick="setTheme('night')">ليلي</button>
-          <button class="btn" style="flex:1" onclick="setTheme('contrast')">تباين</button>
-        </div>
-        <div style="font-size:0.82rem; font-weight:800; color:var(--accent-gold); margin-top:8px;">حجم الخط</div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn" style="flex:1" onclick="changeFont(-0.1)">A-</button>
-          <button class="btn" style="flex:1" onclick="changeFont(0)">عادي</button>
-          <button class="btn" style="flex:1" onclick="changeFont(0.1)">A+</button>
-        </div>
-        <div style="font-size:0.82rem; font-weight:800; color:var(--accent-gold); margin-top:8px;">إدارة قصص المستخدمين والنسخ الاحتياطي</div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn" style="flex:1" id="btnExportJson">تصدير JSON</button>
-          <button class="btn" style="flex:1" id="btnImportJson">استيراد JSON</button>
-          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
-        </div>
-        <button class="btn btn-green" style="margin-top:8px;" id="btnInstall">⬇ تثبيت التطبيق على الموبايل</button>
+      <div class="scene-box">
+        <div class="scene-stage" id="sceneStage"></div>
+        <p class="scene-narration" id="sceneNarration"></p>
+        <div class="scene-visual" id="sceneVisual"></div>
       </div>
-      <div class="drawer-foot">
-        <div class="credit-line">إعداد وتطوير: ساجد صاحب أحمد</div>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Studio Add / Edit Modal -->
-  <div class="modal-backdrop" id="editorModal">
-    <div class="modal">
-      <h3 id="editorTitle">استوديو صناعة القصة</h3>
-      <div class="field">
-        <label>ماذا تريد أن تضيف؟</label>
-        <select id="addMode">
-          <option value="story">قصة جديدة مستقلة (تُحفظ في التطبيق)</option>
-          <option value="scene">مشهد جديد داخل القصة المفتوحة</option>
-        </select>
-      </div>
-      <div class="field" id="storyTitleField">
-        <label>عنوان القصة الجديدة</label>
-        <input type="text" id="newStoryTitle" placeholder="مثال: سرّ المفتاح الصغير" />
-      </div>
-      <div class="field">
-        <label>الفئة العمرية</label>
-        <select id="sceneAge">
-          <option value="family">عائلية (للجميع)</option>
-          <option value="under18">دون 18 (النشء واليافعون)</option>
-          <option value="18plus">18 فما فوق (الكبار)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>عنوان المشهد</label>
-        <input type="text" id="sceneTitleInput" placeholder="اكتب عنوان المشهد" />
-      </div>
-      <div class="field">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <label style="margin:0;">نص المشهد</label>
-          <button type="button" class="chip-btn" id="btnSmartAssist">✨ مساعد القصة</button>
-        </div>
-        <textarea id="sceneTextInput" placeholder="اكتب أحداث المشهد هنا..."></textarea>
-      </div>
-      <div class="field">
-        <label>تأمل أو رسالة ختامية</label>
-        <input type="text" id="sceneNoteInput" placeholder="سؤال للنقاش أو خلاصة القيمة" />
-      </div>
-
-      <!-- 1000 Drawn Backgrounds + Internet URL + Upload -->
-      <div class="field">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-          <label style="margin:0;">الخلفية المرسومة (<span id="selectedBgLabel">لوحة #1</span>)</label>
-          <button type="button" class="chip-btn" id="btnToggleBgs">🖼️ تصفح 1000 خلفية مرسومة</button>
-        </div>
-        <div class="picker-panel" id="bgPickerBox" style="display:none;">
-          <div class="picker-toolbar">
-            <select id="bgCategory">
-              <option value="all">كل الخلفيات (1000)</option>
-              <option value="0">طبيعة وتلال (200)</option>
-              <option value="1">ماء وأنهار (200)</option>
-              <option value="2">ليل ونجوم (200)</option>
-              <option value="3">غروب وصحراء (200)</option>
-              <option value="4">بساتين وأقواس (200)</option>
-            </select>
-            <button type="button" class="mini-btn" id="btnBgPrev">السابق</button>
-            <span id="bgPageInfo" style="font-size:0.78rem; font-weight:700;">1/25</span>
-            <button type="button" class="mini-btn" id="btnBgNext">التالي</button>
-          </div>
-          <div class="bg-grid" id="bgGrid"></div>
-        </div>
-        <div class="url-row">
-          <input type="url" id="bgUrlInput" placeholder="أو الصق رابط صورة/خلفية من الإنترنت (https://...)" />
-          <button type="button" class="chip-btn" id="btnApplyBgUrl">اعتماد</button>
-        </div>
-        <input type="file" id="photoInput" accept="image/*" style="margin-top:6px;" />
-      </div>
-
-      <!-- 1000 Stickers + Internet URL -->
-      <div class="field">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-          <label style="margin:0;">الملصقات (1000 ملصق + رابط من الإنترنت)</label>
-          <button type="button" class="chip-btn" id="btnToggleStickers">😊 تصفح 1000 ملصق</button>
-        </div>
-        <div class="selected-stickers-bar" id="selectedStickersBar"></div>
-        <div class="picker-panel" id="stickerPickerBox" style="display:none;">
-          <div class="picker-toolbar">
-            <button type="button" class="mini-btn" id="btnStPrev">السابق</button>
-            <span id="stPageInfo" style="font-size:0.78rem; font-weight:700;">1/10</span>
-            <button type="button" class="mini-btn" id="btnStNext">التالي</button>
-          </div>
-          <div class="sticker-grid" id="stickerGrid"></div>
-        </div>
-        <div class="url-row">
-          <input type="url" id="stickerUrlInput" placeholder="أو أضف رابط ملصق/صورة من الإنترنت (https://...)" />
-          <button type="button" class="chip-btn" id="btnAddStickerUrl">+ ملصق</button>
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button class="btn" id="closeEditor">إلغاء</button>
-        <button class="btn btn-green" id="saveEditor">حفظ في التطبيق</button>
+      <div class="moral-box" id="modalMoral"></div>
+      <div class="studio-nav">
+        <button id="prevSceneBtn" type="button">المشهد السابق</button>
+        <span id="sceneCounter" style="align-self:center;color:var(--muted);font-size:0.9rem;"></span>
+        <button id="nextSceneBtn" type="button" class="active">المشهد التالي</button>
       </div>
     </div>
   </div>
-
-  <!-- Owner Login Modal -->
-  <div class="modal-backdrop" id="ownerModal">
-    <div class="modal" style="max-width:380px;">
-      <h3>وضع المالك</h3>
-      <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:10px;">
-        القصص الأصلية محمية. أدخل رمز المالك للاطلاع الكامل وتعديل أو حذف أي قصة (الأصلية أو قصص المستخدمين).
-      </p>
-      <div class="field">
-        <label>رمز المالك (الافتراضي: 2026)</label>
-        <input type="password" id="ownerPinInput" placeholder="••••" />
-      </div>
-      <div class="modal-actions">
-        <button class="btn" id="closeOwner">إلغاء</button>
-        <button class="btn btn-green" id="confirmOwner">دخول</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "kawkab_alqiyam_user_stories_v5";
-    const PREF_KEY = "kawkab_alqiyam_prefs_v5";
-    const OWNER_PIN = "2026";
-
-    // Generate 1,000 lightweight stickers (core emoji + themed symbol badges)
-    const BASE_EMOJIS = [
-      "🌟","✨","💫","🌙","☀️","🌤️","⛅","🌈","🌸","🌺","🌻","🌼","🌷","🌹","🌿","🍀","🌳","🌴","🌵","🍂",
-      "🍁","💧","🌊","⛰️","🏕️","🏡","🕌","📚","📖","✍️","🕯️","🔑","🧭","🕰️","🎁","🎈","🎨","🎵","🧩","🪴",
-      "🦋","🕊️","🐦","🐱","🐈","🐶","🐑","🐴","🐪","🐝","🐟","🍎","🍇","🍞","🍯","🍵","☕","❤️","💚","🤍",
-      "🤝","🙏","🤲","😊","🥰","🤗","😌","🧠","💡","🏆","🛡️","⚖️","🌱","🌾","🏜️","🌍","🚀","🎯","⭐","🔥",
-      "💎","👑","🏮","🪄","📜","🪁","🎐","🪷","🐚","🦢","🦉","🦅","🦌","🐇","🐿️","🐼","🦊","🦁","🐬","🐢"
-    ];
-    const STICKER_ACCENTS = ["","✦","✧","❀","✿","❁","⋆","●","◆","❋"];
-    const ALL_STICKERS = [];
-    for (let i = 0; i < 1000; i++) {
-      const em = BASE_EMOJIS[i % BASE_EMOJIS.length];
-      const acc = STICKER_ACCENTS[Math.floor(i / BASE_EMOJIS.length) % STICKER_ACCENTS.length];
-      ALL_STICKERS.push(acc ? `${em}${acc}` : em);
-    }
-
-    // Generate 1,000 procedural SVG drawn backgrounds by ID (0..999)
-    function renderDrawnBg(id) {
-      const idx = Math.max(0, Math.min(999, Number(id) || 0));
-      const cat = Math.floor(idx / 200); // 0: hills, 1: water, 2: night, 3: sunset, 4: orchard
-      const seed = (idx * 9301 + 49297) % 233280;
-      const rnd = (n) => ((seed + n * 7919) % 1000) / 1000;
-
-      const palettes = [
-        ["#e8efe6","#b8ccb5","#5c7a62","#3b5246","#e8c56b"],
-        ["#dcebf0","#9ec4d1","#4c8091","#264f5e","#f4d58d"],
-        ["#141c29","#223047","#314461","#0e141f","#f5dca0"],
-        ["#f7d9c4","#eba989","#b8654f","#6e3b31","#ffe8a3"],
-        ["#efe9dc","#d9cdb4","#7a8c5c","#405234","#d9a043"]
-      ];
-      const p = palettes[cat] || palettes[0];
-      const hueShift = Math.round((rnd(1) - 0.5) * 28);
-      const sunX = 120 + Math.round(rnd(2) * 560);
-      const sunY = 70 + Math.round(rnd(3) * 140);
-      const sunR = 28 + Math.round(rnd(4) * 42);
-      const h1 = 230 + Math.round(rnd(5) * 70);
-      const h2 = 285 + Math.round(rnd(6) * 65);
-      const h3 = 340 + Math.round(rnd(7) * 55);
-      const wave = 35 + Math.round(rnd(8) * 55);
-
-      let extra = "";
-      if (cat === 2) {
-        for (let s = 0; s < 14; s++) {
-          const sx = 30 + Math.round(rnd(10 + s) * 740);
-          const sy = 20 + Math.round(rnd(30 + s) * 190);
-          const sr = (s % 3 === 0) ? 2.6 : 1.5;
-          extra += `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="#fff8dc" opacity="0.85"/>`;
-        }
-      } else if (cat === 4) {
-        for (let t = 0; t < 4; t++) {
-          const tx = 110 + t * 185 + Math.round((rnd(20 + t) - 0.5) * 70);
-          extra += `<rect x="${tx - 5}" y="${h2 - 20}" width="10" height="75" fill="${p[3]}" opacity="0.7"/>`;
-          extra += `<circle cx="${tx}" cy="${h2 - 35}" r="${26 + Math.round(rnd(40 + t) * 14)}" fill="${p[2]}" opacity="0.85"/>`;
-        }
+    const KAWKAB_STORIES_V2 = [
+  {
+    "id": 1,
+    "app_name": "كوكب القيم",
+    "category": "عبر وحكم / علاقات إنسانية",
+    "title": "ظلّ السّور القصير",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "في قرية هادئة، كان رجل يشتكي كل يوم من أن جاره يرمي أغصان أشجاره اليابسة فوق سوره.",
+        "visual_description": "رجل في فناء صباحي ينظر بغضب إلى أغصان قرب سور منخفض."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "بنى الرجل سوراً عالياً جداً ليحجب جاره، فصار الفناء مظلماً وبارداً.",
+        "visual_description": "سور مرتفع يلقي ظلاً ثقيلاً على فناء المنزل."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "مرض الرجل في الشتاء ولم يخرج أياماً، فتسلق جاره السور بسلّم حاملاً سلة طعام ساخنة.",
+        "visual_description": "جار يطل من أعلى السور في يوم غائم ممسكاً بسلة دافئة."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "قال الجار: الجدران قد تحجب الأغصان، لكنها لا يجب أن تحجب القلوب.",
+        "visual_description": "الرجل والجار يجلسان معاً في الفناء بسلام."
       }
-
-      return `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" style="filter:hue-rotate(${hueShift}deg)">
-        <defs>
-          <linearGradient id="g${idx}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${p[0]}"/>
-            <stop offset="100%" stop-color="${p[1]}"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="450" fill="url(#g${idx})"/>
-        ${extra}
-        <circle cx="${sunX}" cy="${sunY}" r="${sunR}" fill="${p[4]}" opacity="0.9"/>
-        <path d="M0 ${h1} Q${200 + wave} ${h1 - 45} 400 ${h1} T800 ${h1 - 15} L800 450 L0 450Z" fill="${p[1]}" opacity="0.9"/>
-        <path d="M0 ${h2} Q${240 - wave} ${h2 - 40} 460 ${h2 + 10} T800 ${h2 - 10} L800 450 L0 450Z" fill="${p[2]}" opacity="0.88"/>
-        <path d="M0 ${h3} Q${280 + wave} ${h3 - 25} 520 ${h3} T800 ${h3 - 12} L800 450 L0 450Z" fill="${p[3]}"/>
-      </svg>`;
-    }
-
-    const OFFICIAL_STORIES = [
-      // 5 دون 18
-      { id: "u1", locked: true, ageGroup: "under18", valueTag: "الصدق", emoji: "🔑", bgId: 605, title: "سرُّ المفتاح الصادق", desc: "طالب يعثر على مفتاح مفقود ويختبر صدقه في إعادته.", scenes: [
-        { id: "u1-1", title: "المفتاح عند البوابة", text: "عند نهاية الدوام المدرسي، لاحظ كريم مفتاحاً لامعاً بجوار السور. فكّر لحظة ثم قرر أن يبدأ البحث عن صاحبه دون تردد.", note: "الصدق يبدأ حين لا يراقبنا أحد.", bgId: 605, stickers: ["🔑","☀️"] },
-        { id: "u1-2", title: "سؤال بهدوء", text: "سأل حارس المدرسة والمعلم المناوب، وترك وصفاً بسيطاً للمفتاح دون أن يأخذه إلى البيت.", note: "كيف تتصرف لو وجدت شيئاً ليس لك؟", bgId: 812, stickers: ["🤝","✨"] },
-        { id: "u1-3", title: "الابتسامة الراجعة", text: "في الصباح التالي جاء زميله قلقاً، ففرح حين استلم مفتاحه، وصار كريم معروفاً بالأمانة بين الجميع.", note: "السمعة الطيبة تُبنى بالمواقف الصغيرة.", bgId: 640, stickers: ["😊","🌟"] }
-      ]},
-      { id: "u2", locked: true, ageGroup: "under18", valueTag: "الرفق", emoji: "🐱", bgId: 215, title: "القطة والظل البارد", desc: "مبادرة صغيرة لتوفير الماء في يوم صيف حار.", scenes: [
-        { id: "u2-1", title: "ظهرٌ قائظ", text: "كان الجو حاراً جداً حين رأت ليلى قطةً صغيرة تبحث عن ظل قرب الجدار.", note: "الرحمة تبدأ بالانتباه لمن حولنا.", bgId: 622, stickers: ["☀️","🐱"] },
-        { id: "u2-2", title: "إناءٌ في الظل", text: "أحضرت وعاءً نظيفاً وملأته بالماء البارد ووضعته بعيداً عن الشمس كي لا يسخن.", note: "تفاصيل بسيطة تحفظ أرواحاً.", bgId: 215, stickers: ["💧","🌿"] },
-        { id: "u2-3", title: "صداقة هادئة", text: "عادت القطة كل يوم لتشرب بهدوء، وتعلمت ليلى أن الرفق لغة يفهمها كل كائن.", note: "ما الفعل الرحيم الذي تستطيع فعله اليوم؟", bgId: 18, stickers: ["💚","🕊️"] }
-      ]},
-      { id: "u3", locked: true, ageGroup: "under18", valueTag: "العمل", emoji: "🌱", bgId: 825, title: "بذرةٌ لا تستسلم", desc: "صبر يافع على زراعة شتلة صغيرة حتى أزهرت.", scenes: [
-        { id: "u3-1", title: "بداية صغيرة", text: "زرع طارق بذرة صغيرة في أصيص بجانب النافذة، وكان ينتظر أن تنمو في اليوم نفسه.", note: "النجاح يحتاج وقتاً وصبراً.", bgId: 825, stickers: ["🌱","🪴"] },
-        { id: "u3-2", title: "روتين العناية", text: "علّمته والدته أن يسقيها كل صباح دون إفراط، وأن يضعها حيث يصلها الضوء.", note: "الاستمرار أهم من الحماس المؤقت.", bgId: 245, stickers: ["💧","🌤️"] },
-        { id: "u3-3", title: "أول ورقة خضراء", text: "بعد أسبوعين ظهرت أول ورقة، فأدرك طارق أن الجهد الهادئ يصنع نتائج جميلة.", note: "ما المهارة التي تريد الصبر عليها؟", bgId: 40, stickers: ["🌿","🏆"] }
-      ]},
-      { id: "u4", locked: true, ageGroup: "under18", valueTag: "التعاون", emoji: "🧩", bgId: 55, title: "لوحة الفصل الناقصة", desc: "كيف نجح فريق من الطلبة حين تقاسموا الأدوار.", scenes: [
-        { id: "u4-1", title: "خلاف على الفكرة", text: "في بداية المشروع أراد كل طالب أن يرسم طريقته وحده، فتوقفت اللوحة بلا تقدم.", note: "الاختلاف قوة إذا أُحسن تنظيمه.", bgId: 55, stickers: ["🧩","🎨"] },
-        { id: "u4-2", title: "توزيع المهام", text: "اقترحت مريم أن يتولى كل واحد جزءاً يتقنه، فصار العمل أسرع وأمتع.", note: "التعاون يختصر الطريق.", bgId: 688, stickers: ["🤝","💡"] },
-        { id: "u4-3", title: "عملٌ يفتخر به الجميع", text: "حين عُلّقت اللوحة في الممر، شعر كل طالب أن له بصمة حقيقية فيها.", note: "كيف نُشرك الآخرين في النجاح؟", bgId: 842, stickers: ["🌟","😊"] }
-      ]},
-      { id: "u5", locked: true, ageGroup: "under18", valueTag: "الوقت", emoji: "🕰️", bgId: 412, title: "ساعةٌ قبل النوم", desc: "اختيار بسيط بين الشاشة والكتاب يغيّر يوم طالب.", scenes: [
-        { id: "u5-1", title: "ليلٌ مزدحم", text: "كان يوسف يسهر مع الهاتف حتى يتعب، فيستيقظ صباحاً متعباً وكسولاً.", note: "الانتباه لعاداتنا يصنع فرقاً.", bgId: 412, stickers: ["🌙","🕰️"] },
-        { id: "u5-2", title: "تجربة أسبوع", text: "قرر أن يغلق الشاشة قبل النوم بساعة ويقرأ بضع صفحات من كتاب يحبه.", note: "التغيير يبدأ بتجربة قصيرة.", bgId: 455, stickers: ["📚","🕯️"] },
-        { id: "u5-3", title: "صباحٌ مختلف", text: "في اليوم الرابع استيقظ بنشاط وتركيز، وشعر أنه يملك وقته بدل أن يضيعه.", note: "ما العادة الصغيرة التي تود تعديلها؟", bgId: 611, stickers: ["☀️","🎯"] }
-      ]},
-
-      // 5 فئة 18+
-      { id: "a1", locked: true, ageGroup: "18plus", valueTag: "الإيثار", emoji: "⚖️", bgId: 72, title: "ميزانُ الإيثار الواعي", desc: "التوازن بين العطاء للآخرين وحفظ الحقوق والواجبات.", scenes: [
-        { id: "a1-1", title: "موقفٌ في العمل", text: "في نهاية مشروع مضغوط، احتاج زميل إلى مساعدة عاجلة بينما كانت التزامات بيت حسن تنتظره.", note: "النضج يعني الموازنة لا التطرف.", bgId: 72, stickers: ["⚖️","🕰️"] },
-        { id: "a1-2", title: "ترتيب الأولويات", text: "تواصل حسن بوضوح، وقدّم المساعدة الممكنة دون أن يهدر حق أسرته أو صحته.", note: "الوضوح يحفظ الود ويمنع الاحتراق.", bgId: 650, stickers: ["🧭","🤝"] },
-        { id: "a1-3", title: "أثرٌ مستدام", text: "أدرك الجميع أن العطاء المتوازن يدوم طويلاً، بعكس الاندفاع الذي ينتهي بالإرهاق.", note: "كيف نوازن بين النجدة والمسؤولية؟", bgId: 860, stickers: ["💚","✨"] }
-      ]},
-      { id: "a2", locked: true, ageGroup: "18plus", valueTag: "النزاهة", emoji: "🛡️", bgId: 480, title: "قرارٌ في الظلام", desc: "حسم مهني يحفظ الضمير حين يغيب الرقيب.", scenes: [
-        { id: "a2-1", title: "عرضٌ مغرٍ", text: "واجه عمر فرصة لزيادة ربحه بتجاوز بند بسيط لا ينتبه له العميل.", note: "الاختبار الحقيقي هو في الخفاء.", bgId: 480, stickers: ["🛡️","🌙"] },
-        { id: "a2-2", title: "ثمن الطمأنينة", text: "اختار أن يشرح الثغرة للعميل بصراحة، ولو كلّفه ذلك ربحاً سريعاً.", note: "الربح الحلال يترك قلباً مطمئناً.", bgId: 112, stickers: ["⚖️","🤍"] },
-        { id: "a2-3", title: "ثقةٌ تتضاعف", text: "بعد أشهر، صار العميل نفسه يوصي باسم عمر لكل معارفه بفضل أمانته.", note: "النزاهة استثمار طويل الأمد.", bgId: 699, stickers: ["💎","🏆"] }
-      ]},
-      { id: "a3", locked: true, ageGroup: "18plus", valueTag: "الحكمة", emoji: "🧭", bgId: 632, title: "صمتٌ قبل الرد", desc: "إدارة الغضب في لحظة خلاف حاسمة.", scenes: [
-        { id: "a3-1", title: "رسالةٌ قاسية", text: "وصلت إلى ندى رسالة انتقاد حادة، وكان أول ما خطر ببالها أن ترد بمثلها فوراً.", note: "أول ردة فعل نادراً ما تكون الأفضل.", bgId: 632, stickers: ["🔥","🕰️"] },
-        { id: "a3-2", title: "فترة هدوء", text: "أغلقت الهاتف وتنفست بهدوء، ثم قرأت الرسالة مرة أخرى لتفهم ما وراءها.", note: "التريث يحمي العلاقات من الخسائر.", bgId: 277, stickers: ["💧","🧠"] },
-        { id: "a3-3", title: "جوابٌ راقٍ", text: "أرسلت رداً متزناً حسم الموقف باحترام، فعاد الطرف الآخر للاعتذار لاحقاً.", note: "كيف نتدرب على التمهل عند الغضب؟", bgId: 888, stickers: ["🕊️","✨"] }
-      ]},
-      { id: "a4", locked: true, ageGroup: "18plus", valueTag: "الوفاء", emoji: "☕", bgId: 901, title: "موعدٌ مع الذاكرة", desc: "الوفاء لمن علمونا وأسهموا في طريقنا.", scenes: [
-        { id: "a4-1", title: "انشغالٌ يطول", text: "مضت سنوات من العمل والسفر، وكاد خالد ينسى أستاذه الذي شجعه في بدايته.", note: "النجاح لا ينبغي أن ينسينا أصحاب الفضل.", bgId: 901, stickers: ["☕","📖"] },
-        { id: "a4-2", title: "رسالة شكر", text: "قرر أن يتصل به ويزوره، فحمل معه كلمة تقدير صادقة طال انتظارها.", note: "كلمة الشكر في وقتها أثرها عظيم.", bgId: 715, stickers: ["❤️","🎁"] },
-        { id: "a4-3", title: "أثرٌ لا يُنسى", text: "لمعة الفرح في عين الأستاذ أكدت لخالد أن الوفاء من أرفع القيم الإنسانية.", note: "من الشخص الذي يستحق منك رسالة اليوم؟", bgId: 134, stickers: ["🌟","🤍"] }
-      ]},
-      { id: "a5", locked: true, ageGroup: "18plus", valueTag: "البناء", emoji: "💡", bgId: 305, title: "إصلاحٌ بدل الشكوى", desc: "الانتقال من نقد المشكلات إلى اقتراح حلول عملية.", scenes: [
-        { id: "a5-1", title: "مشكلة تتكرر", text: "في أحد المواقع كان الكل يتذمر من سوء التنسيق دون أن يبادر أحد لتغيير الطريقة.", note: "الشكوى وحدها لا تبني شيئاً.", bgId: 305, stickers: ["🧩","🔥"] },
-        { id: "a5-2", title: "ورقة وقلم", text: "كتب سامر خطة بسيطة من ثلاث خطوات وبدأ بتطبيقها على فريقه الصغير.", note: "المبادرة تبدأ بخطوة واقعية.", bgId: 95, stickers: ["✍️","💡"] },
-        { id: "a5-3", title: "عدوى الإيجابية", text: "حين رأى الآخرون النتيجة، انضموا إلى التغيير وتحسّنت بيئة العمل للجميع.", note: "ما المشكلة التي تستطيع تبسيطها اليوم؟", bgId: 940, stickers: ["🚀","🏆"] }
-      ]},
-
-      // 5 عائلية
-      { id: "f1", locked: true, ageGroup: "family", valueTag: "الرحمة", emoji: "🌳", bgId: 805, title: "أثرُ لُقمةٍ في ظلالِ البستان", desc: "حكاية دافئة عن الرفق والمشاركة وأثر المعروف الصغير.", scenes: [
-        { id: "f1-1", title: "همسةُ الفجر الأولى", text: "مع أول خيطٍ للضوء يتسلل بين أغصان البستان، حمل وعاءً نظيفاً وقطراتٍ من الماء الصافي ليبدأ يوماً بالرحمة.", note: "تبدأ القيمة بخطوة هادئة قبل الكلام.", bgId: 805, stickers: ["🌳","☀️"] },
-        { id: "f1-2", title: "إناءُ الماء البارد", text: "وضع الماء في الظل بعيداً عن وهج الشمس، فالمخلوقات الصغيرة تعرف قيمة قطرة تروي عطشها.", note: "مراعاة التفاصيل الصغيرة تصنع فرقاً.", bgId: 222, stickers: ["💧","🐱"] },
-        { id: "f1-3", title: "أثرٌ لا يزول", text: "قد يمضي اليوم وتخفت الأصوات، لكن أثر اللقمة الطيبة يبقى حياً في ذاكرة المكان.", note: "الأثر الباقي هو معيار الجمال.", bgId: 666, stickers: ["✨","💚"] }
-      ]},
-      { id: "f2", locked: true, ageGroup: "family", valueTag: "المودة", emoji: "🏡", bgId: 730, title: "عشاءٌ بلا هواتف", desc: "ساعة أسبوعية تعيد الدفء إلى مائدة العائلة.", scenes: [
-        { id: "f2-1", title: "صمتٌ بين الشاشات", text: "كان الجميع يجلسون في غرفة واحدة، لكن كل واحد مشغول بعالمه داخل الشاشة.", note: "الحضور الجسدي وحده لا يكفي.", bgId: 520, stickers: ["🏡","🕰️"] },
-        { id: "f2-2", title: "سلة الهواتف", text: "اقترح الأب وضع الهواتف جانباً لمدة ساعة فقط وقت العشاء ومشاركة طرفة أو حكاية.", note: "المساحة المشتركة تحتاج قراراً بسيطاً.", bgId: 730, stickers: ["🍞","🍵"] },
-        { id: "f2-3", title: "ضحكاتٌ تعود", text: "اكتشفت العائلة أن أجمل القصص تُروى حين ننظر في عيون بعضنا البعض.", note: "هل نجرب هذه العادة هذا الأسبوع؟", bgId: 877, stickers: ["🥰","❤️"] }
-      ]},
-      { id: "f3", locked: true, ageGroup: "family", valueTag: "البر", emoji: "🌸", bgId: 918, title: "شجرةٌ في قلب البيت", desc: "تقدير الأجداد وحفظ حكمتهم وقصصهم.", scenes: [
-        { id: "f3-1", title: "حكايات الجد", text: "اعتاد الأطفال أن يجلسوا قرب الجد حين يروي قصصاً من الزمن القديم بنبرة هادئة.", note: "خبرة الكبار كنز للعائلة.", bgId: 918, stickers: ["🌸","📖"] },
-        { id: "f3-2", title: "تدوين الذكريات", text: "اقترحت الأم أن يكتبوا أجمل ما يحكيه الجد في دفتر عائلي خاص يحتفظون به.", note: "حفظ الذاكرة العائلية يربط الأجيال.", bgId: 164, stickers: ["✍️","📚"] },
-        { id: "f3-3", title: "بركةُ الدعاء", text: "أصبح الدفتر جسراً للمحبة، وشعر الجد أنه حاضرٌ في قلب كل جيل.", note: "ما أجمل حكاية سمعتها من كبير في عائلتك؟", bgId: 745, stickers: ["🤲","💚"] }
-      ]},
-      { id: "f4", locked: true, ageGroup: "family", valueTag: "الشكر", emoji: "🍯", bgId: 333, title: "جرةُ الامتنان", desc: "عادة عائلية لجمع النعم اليومية البسيطة.", scenes: [
-        { id: "f4-1", title: "فكرةٌ لطيفة", text: "وضعت العائلة جرة زجاجية في الصالة وبجانبها أوراق صغيرة ملونة.", note: "الامتنان يحوّل القليل إلى كثير.", bgId: 333, stickers: ["🍯","✨"] },
-        { id: "f4-2", title: "ورقة كل مساء", text: "قبل النوم يكتب كل فرد شيئاً واحداً أسعده أو يستحق الشكر في يومه.", note: "التركيز على النعم يهدئ القلوب.", bgId: 545, stickers: ["🕯️","🙏"] },
-        { id: "f4-3", title: "مراجعةٌ دافئة", text: "في نهاية الشهر قرؤوا الأوراق معاً فابتسموا لكمّ الخير الذي كان يمرّ بهم.", note: "اكتب اليوم نعمة واحدة تبتسم لها.", bgId: 777, stickers: ["🌈","😊"] }
-      ]},
-      { id: "f5", locked: true, ageGroup: "family", valueTag: "المبادرة", emoji: "🌍", bgId: 180, title: "جارٌ يبتسم", desc: "كيف يبني اللطف مع الجيران مجتمعاً آمناً.", scenes: [
-        { id: "f5-1", title: "جارٌ جديد", text: "انتقلت أسرة جديدة إلى الشارع، وكانت تبدو مرهقة من ترتيب الأغراض.", note: "الخطوة الأولى في الجوار لها أثر كبير.", bgId: 180, stickers: ["🏡","🌍"] },
-        { id: "f5-2", title: "إبريقُ شاي وابتسامة", text: "أرسلت العائلة ضيافة بسيطة مع بطاقة ترحيب، فانشرحت صدور الجيران فوراً.", note: "الترحيب الصادق يبني ثقة وأماناً.", bgId: 760, stickers: ["☕","🤝"] },
-        { id: "f5-3", title: "حيٌّ يشبه البيت", text: "من يومها صارت العائلتان تتبادلان السؤال والمساعدة في السراء والضراء.", note: "كيف نُدخل السرور على جارنا اليوم؟", bgId: 960, stickers: ["💚","🕊️"] }
-      ]}
-    ];
-
-    function loadUserStories() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch { return []; }
-    }
-
-    let userStories = loadUserStories();
-    let prefs = (() => {
-      try { return JSON.parse(localStorage.getItem(PREF_KEY)) || { theme: "paper", fontScale: 1, lang: "ar", age: "all" }; }
-      catch { return { theme: "paper", fontScale: 1, lang: "ar", age: "all" }; }
-    })();
-
-    let isOwner = false;
-    let activeStoryId = null;
-    let activeSceneIndex = 0;
-    let editingSceneId = null;
-    let selectedBgId = 0;
-    let uploadedBgUrl = "";
-    let chosenStickers = [];
-    let stPage = 0;
-    let bgPage = 0;
-
-    function saveAll() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(userStories));
-      localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
-    }
-
-    function allStories() {
-      return [...OFFICIAL_STORIES, ...userStories];
-    }
-
-    function ageText(age) {
-      if (prefs.lang === "en") {
-        if (age === "under18") return "Under 18";
-        if (age === "18plus") return "18+";
-        return "Family";
+    ],
+    "moral": "لا تبنِ جدراناً تمنع عنك الأذى فتكتشف أنها منعت عنك النور والناس معاً."
+  },
+  {
+    "id": 2,
+    "app_name": "كوكب القيم",
+    "category": "عبر وحكم / علاقات إنسانية",
+    "title": "مفتاح الباب المكسور",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "كان أخوان يتشاجران يومياً على قفل باب المنزل القديم الذي يعلق كلما استُخدم بعنف.",
+        "visual_description": "شابان يحاولان فتح باب خشبي بقوة وسط توتر."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "استدعيا حداداً ليغيّر الباب بالكامل، لكن الحداد أشار إلى أن المشكلة في المفصلة والغبار لا في الخشب.",
+        "visual_description": "حداد يمسح غباراً عن مفصلة الباب ويُريهما السبب."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "بعد تنظيف القفل وتزييته، فتح الباب بسلاسة من أول لمسة دون أي ضجيج.",
+        "visual_description": "لقطة قريبة لمفتاح يدور بهدوء وينفتح الباب."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "أدرك الأخوان أن الخلافات القديمة تحتاج إلى إصلاح الجذر لا إلى هدم العلاقة.",
+        "visual_description": "الأخوان يتصافحان عند عتبة الباب المفتوح."
       }
-      if (age === "under18") return "دون 18";
-      if (age === "18plus") return "18 فما فوق";
-      return "عائلية";
-    }
-
-    function renderStickerItem(s) {
-      if (typeof s === "string" && (s.startsWith("http://") || s.startsWith("https://") || s.startsWith("data:image/"))) {
-        return `<img src="${s}" alt="sticker" />`;
+    ],
+    "moral": "أصلح موضع الخلل الحقيقي قبل أن تهدم ما بُني عبر السنين."
+  },
+  {
+    "id": 3,
+    "app_name": "كوكب القيم",
+    "category": "عبر وحكم / علاقات إنسانية",
+    "title": "رسالة لم تُرسل",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "احتفظ صديق قديم برسالة عتاب كتبها قبل سنوات ولم يجرؤ على إرسالها.",
+        "visual_description": "ورقة مطوية داخل ظرف قديم على مكتب خشبي."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "كلما تذكر الخصام، قرأ السطور نفسها فزاد غضبه وابتعاده.",
+        "visual_description": "شخص يقرأ الرسالة بوجه عابس في غرفة خافتة."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "التقى بالصديق صدفة في محطة انتظار، فوجد عينيه متعبتين وكأنه ينتظر كلمة صلح.",
+        "visual_description": "لقاء غير متوقع في رصيف محطة مع نظرات مترددة."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "مزّق الرسالة القديمة ومدّ يده بالسلام، فانتهى خصام استمر عمراً.",
+        "visual_description": "قصاصات ورق تتطاير ومصافحة دافئة."
       }
-      return s;
-    }
-
-    function applyThemeAndLang() {
-      document.body.dataset.theme = prefs.theme || "paper";
-      document.documentElement.style.setProperty("--font-scale", prefs.fontScale || 1);
-      const isEn = prefs.lang === "en";
-      document.documentElement.dir = isEn ? "ltr" : "rtl";
-      document.documentElement.lang = isEn ? "en" : "ar";
-      document.getElementById("btnLang").textContent = isEn ? "ع" : "EN";
-      document.getElementById("brandTitle").textContent = isEn ? "Kawkab Alqiyam" : "كوكب القيم";
-      document.getElementById("btnBackLibrary").textContent = isEn ? "← Library" : "← المكتبة";
-      document.getElementById("openAddModal").textContent = isEn ? "+ Create" : "+ اصنع قصتك";
-      document.getElementById("ownerStatusText").textContent = isOwner
-        ? (isEn ? "Owner mode (Full control)" : "وضع المالك (تحكم كامل بكل القصص)")
-        : (isEn ? "Reader mode" : "وضع القارئ");
-      document.getElementById("btnOwner").classList.toggle("owner-on", isOwner);
-      document.getElementById("btnOwner").textContent = isOwner ? (isEn ? "🔓 Owner" : "🔓 المالك") : (isEn ? "🔒 Owner" : "🔒 المالك");
-    }
-
-    function renderLibrary() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      document.querySelectorAll(".age-pill").forEach((p) => p.classList.toggle("active", p.dataset.age === prefs.age));
-      const grid = document.getElementById("storiesGrid");
-      const list = allStories().filter((s) => {
-        let matchAge = true;
-        if (prefs.age === "users") matchAge = !s.locked;
-        else if (prefs.age !== "all") matchAge = s.ageGroup === prefs.age;
-        const matchQ = !q || s.title.toLowerCase().includes(q) || (s.desc || "").toLowerCase().includes(q) || (s.valueTag || "").toLowerCase().includes(q);
-        return matchAge && matchQ;
-      });
-      grid.innerHTML = "";
-      if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--ink-muted);">لا توجد قصص في هذا التصنيف حالياً.</div>`;
-        return;
+    ],
+    "moral": "الكلمة الطيبة في الوقت المناسب أقصر طريق لإنهاء الخصام."
+  },
+  {
+    "id": 4,
+    "app_name": "كوكب القيم",
+    "category": "تطوير ذات / صبر وحكمة",
+    "title": "الساعة التي لم تتأخر",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "علّق صانع ساعات عجوز ساعة حائط متوقفة دائماً على الخامسة تماماً.",
+        "visual_description": "ساعة خشبية قديمة عقاربها ثابتة عند الرقم 5."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "سخر الزبائن من تعطلها، لكنه واصل عمله بهدوء ولم يغيّرها.",
+        "visual_description": "زبون يضحك والعجوز يعمل بعدسة مكبرة."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "قال لتلميذه: هذه الساعة تذكّرني بلحظة التوقف ومراجعة النفس قبل الاستمرار.",
+        "visual_description": "العجوز يضع يده على إطار الساعة ويتحدث بوقار."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "التوقف لمراجعة الاتجاه أفضل من الركض السريع في طريق خاطئ.",
+        "visual_description": "تلميذ يتأمل أمام نافذة يدخل منها ضوء الصباح."
       }
-      list.forEach((s) => {
-        const card = document.createElement("div");
-        card.className = "lib-card";
-        const coverBg = s.coverUrl ? `<img src="${s.coverUrl}" alt="${s.title}"/>` : renderDrawnBg(s.bgId ?? 0);
-        const ownerBtns = isOwner ? `
-          <div class="card-owner-actions" onclick="event.stopPropagation()">
-            <button class="mini-btn" onclick="ownerOpenStory('${s.id}')">تعديل</button>
-            <button class="mini-btn danger" onclick="deleteStoryById('${s.id}')">حذف</button>
-          </div>` : `<span>افتح ←</span>`;
+    ],
+    "moral": "التوقف لمراجعة الطريق ليس تأخراً، بل هو الطريقة الوحيدة لتصل إلى المكان الصحيح."
+  },
+  {
+    "id": 5,
+    "app_name": "كوكب القيم",
+    "category": "تطوير ذات / صبر وحكمة",
+    "title": "شتلة تحت الصخرة",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "نبتت شتلة صغيرة في شق ضيق تحت حجر ثقيل في حديقة مهملة.",
+        "visual_description": "برعم أخضر دقيق يخرج من شق صخري."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "ظن المارة أنها لن تصمد أمام الرياح أو الجفاف.",
+        "visual_description": "رياح تحرك الأعشاب الجافة حول الصخرة."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "كانت جذورها تمتد ببطء في كل ليلة باحثة عن قطرة ندى.",
+        "visual_description": "رسم توضيحي لجذور رفيعة تتسلل تحت الحجر."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "بعد عام، أزاحت الشتلة الحجر بفضل الاستمرار لا بفضل القوة المفاجئة.",
+        "visual_description": "نبتة قوية ترتفع والكتلة الحجرية مائلة بجانبها."
+      }
+    ],
+    "moral": "الاستمرار الهادئ يهزم العقبات التي تعجز عنها الاندفاعات المؤقتة."
+  },
+  {
+    "id": 6,
+    "app_name": "كوكب القيم",
+    "category": "تطوير ذات / صبر وحكمة",
+    "title": "دفاتر المحاولة",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "كان متدرب يمزق أوراقه كلما أخطأ في الرسم حتى كادت حقيبته تفرغ.",
+        "visual_description": "أوراق ممزقة متناثرة حول طاولة رسم."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "نصحه أستاذه بترقيم كل محاولة فاشلة ووضعها في ملف واحد.",
+        "visual_description": "أستاذ يضع ملفاً مرقماً أمام المتدرب."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "بعد شهر، راجع الملف فلاحظ أن الخطأ يتكرر في زاوية واحدة فقط.",
+        "visual_description": "مقارنة بين لوحة قديمة وأخرى أحدث مع إشارة على الخطأ."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "صحّح تلك الزاوية فخرجت أول لوحة متقنة دون تردد.",
+        "visual_description": "لوحة مكتملة متوازنة على حامل الرسم."
+      }
+    ],
+    "moral": "توثيق أخطائك يحولها إلى خريطة طريق بدلاً من أن تكون سبباً للإحباط."
+  },
+  {
+    "id": 7,
+    "app_name": "كوكب القيم",
+    "category": "أمانة / قصص واقعية ملهمة",
+    "title": "الخبز الناقص",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "طفل فقير يشتري رغيفاً واحداً كل صباح من مخبز صغير.",
+        "visual_description": "طفل يحمل نقوداً معدنية أمام مخبز يخرج منه البخار."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "كان الخباز يضيف سراً عجيناً إضافياً ليكبر الرغيف دون أن يشعر أحد.",
+        "visual_description": "خباز يضع قطعة عجين إضافية داخل الفرن بحذر."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "بعد سنوات ومرض الخباز، طرق بابه شاب أنيق يحمل سلة خبز طازج.",
+        "visual_description": "مسن يفتح الباب ليجد شاباً مبتسماً يحمل سلة."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "قال الشاب: جئت لأرد لك كرامة الرغيف الأول قبل ثمنه.",
+        "visual_description": "تسليم السلة باحترام ومحبة."
+      }
+    ],
+    "moral": "الخير الذي تفعله في الخفاء، يكبر في صمت ليعود إليك في الوقت الذي تحتاجه."
+  },
+  {
+    "id": 8,
+    "app_name": "كوكب القيم",
+    "category": "أمانة / قصص واقعية ملهمة",
+    "title": "الحقيبة في المقعد الخلفي",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "وجد سائق أجرة حقيبة سفر نسيها مسافر في المقعد الخلفي بعد رحلة طويلة.",
+        "visual_description": "حقيبة جلدية على مقعد سيارة متوقفة ليلاً."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "كانت الحقيبة تحوي أوراق عمل ومبلغاً نقدياً، والوقت متأخر جداً.",
+        "visual_description": "السائق ينظر إلى الحقيبة ثم إلى ساعة لوحة القيادة."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "أغلق العداد وعاد إلى الموقف القديم بحثاً عن صاحبها رغم التعب.",
+        "visual_description": "سيارة تعود عبر شارع مضاء بمصابيح الشوارع."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "سلّم الحقيبة كاملة لصاحبها المذعور، فرفض مكافأة مالية واكتفى بدعوة صادقة.",
+        "visual_description": "تبادل الحقيبة وابتسامة امتنان."
+      }
+    ],
+    "moral": "الأمانة في لحظة الحاجة تترك أثراً لا تمحوه الأيام."
+  },
+  {
+    "id": 9,
+    "app_name": "كوكب القيم",
+    "category": "أمانة / قصص واقعية ملهمة",
+    "title": "ميزان البقال القديم",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "بائع مواد غذائية يزن السكر بميزان نحاسي قديم أمام زبائنه.",
+        "visual_description": "كفتا ميزان نحاسي تتأرجحان في دكان صغير."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "اكتشف عامل جديد أن إحدى الصنجات أخف قليلاً من وزنها المكتوب.",
+        "visual_description": "عامل يتفحص قطعة معدنية صغيرة باستغراب."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "أخبر البائع فوراً، فاستبدل الصنجة واعتذر لكل من اشترى في ذلك اليوم.",
+        "visual_description": "البائع يضع صنجة جديدة ويراجع دفتر الحسابات."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "ازداد إقبال الناس على الدكان لأنهم وثقوا بصدق صاحبه حتى في خطئه.",
+        "visual_description": "زبائن يصطفون بهدوء أمام الدكان."
+      }
+    ],
+    "moral": "الاعتراف بالخطأ وإصلاحه يبني سمعة أقوى من ادعاء الكمال."
+  },
+  {
+    "id": 10,
+    "app_name": "كوكب القيم",
+    "category": "القيادة والإدارة / قرارات صعبة",
+    "title": "القائد الذي سمع أولاً",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "في موقع عمل مزدحم، تأخر تسليم المواد لساعات فبدأ الجميع بإلقاء اللوم على الآخرين.",
+        "visual_description": "فريق عمل يقف حول مخطط ورقي وسط توتر واضح."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "أوقف المسؤول النقاش وطلب سماع تسلسل الأحداث من المخزن ثم النقل ثم الموقع دون مقاطعة.",
+        "visual_description": "مسؤول يدوّن ملاحظات بهدوء في دفتر ميداني."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "تبيّن أن الخلل كان في تصريح مرور قديم لم يُحدَّث، لا في تقصير العمال.",
+        "visual_description": "لقطة قريبة لورقة تصريح عليها ختم منتهٍ."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "عُولج التصريح فوراً ووُضعت قائمة تحقق للوردية القادمة فانتهى التوتر.",
+        "visual_description": "العمال يبتسمون ويستأنفون العمل بانتظام."
+      }
+    ],
+    "moral": "القرار العادل يبدأ بالإنصات للوقائع قبل توزيع الاتهامات."
+  },
+  {
+    "id": 11,
+    "app_name": "كوكب القيم",
+    "category": "القيادة والإدارة / قرارات صعبة",
+    "title": "الكرسي الفارغ في الاجتماع",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "كان مدير يترك كرسياً فارغاً في كل اجتماع مراجعة للمشاريع.",
+        "visual_description": "طاولة اجتماعات مرتبة وكرسي واحد بلا ملفات."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "سأله عضو جديد عن سبب وجوده، فأجاب بأنه يمثل «المستفيد الأخير» الذي لا يحضر الغرفة.",
+        "visual_description": "المدير يشير بهدوء إلى الكرسي الفارغ."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "عندما اقترح الفريق اختصار خطوة فحص الجودة لتوفير الوقت، توقفوا ليتخيلوا أثر ذلك على المستخدم.",
+        "visual_description": "أعضاء الفريق يتبادلون نظرات مراجعة."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "أبقوا على الفحص بصيغة أسرع وأدق، فنجح الإطلاق دون شكاوى.",
+        "visual_description": "شاشة عرض تشير إلى اكتمال المهمة بنجاح."
+      }
+    ],
+    "moral": "تذكّر من يتأثر بقرارك يمنعك من التضحية بالجودة من أجل السرعة."
+  },
+  {
+    "id": 12,
+    "app_name": "كوكب القيم",
+    "category": "القيادة والإدارة / قرارات صعبة",
+    "title": "وردية التسليم النظيف",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "اعتادت بعض الفرق إنهاء مناوبتها بترك الأدوات والملاحظات متناثرة بانتظار الفريق التالي.",
+        "visual_description": "طاولة عمل فيها أدوات غير مرتبة وملاحظات ناقصة."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "بدأ مشرف بتخصيص آخر عشر دقائق لتسجيل الأعطال الجزئية وما تم إنجازه فعلاً.",
+        "visual_description": "مشرف يكتب قائمة قصيرة على لوح جداري."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "في أسبوع واحد، انخفضت أعطال البداية وساعات البحث عن المعدات إلى النصف.",
+        "visual_description": "مخطط بياني هابط يظهر تحسن الأداء."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "تحولت المناوبة من سباق هروب إلى سلسلة متماسكة تحمي الجميع.",
+        "visual_description": "استلام وتسليم منظم بين شخصين بابتسامة."
+      }
+    ],
+    "moral": "جودة التسليم تحدد جودة البداية التالية."
+  },
+  {
+    "id": 13,
+    "app_name": "كوكب القيم",
+    "category": "شجاعة التغيير / البدايات الجديدة",
+    "title": "الخريطة الممزقة",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "احتفظ شاب بخطة قديمة لسنوات رغم تغير السوق والأدوات من حوله.",
+        "visual_description": "أوراق قديمة مغطاة بالغبار على رف جانبي."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "كلما حاول التنفيذ اصطدم بعقبات لم تكن موجودة يوم كتب الخطة.",
+        "visual_description": "شاب يراجع شاشة وهو يشعر بالإحباط."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "قرر الإبقاء على الهدف فقط، وإعادة رسم المسار بخطوات صغيرة قابلة للاختبار.",
+        "visual_description": "دفتر جديد تُرسم فيه ثلاث خطوات بسيطة."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "خلال شهرين أنجز ما عجز عنه طوال عام كامل من التخطيط النظري.",
+        "visual_description": "تقدم واضح على لوحة متابعة المشروع."
+      }
+    ],
+    "moral": "التمسك بالهدف لا يعني تقديس الخطة القديمة."
+  },
+  {
+    "id": 14,
+    "app_name": "كوكب القيم",
+    "category": "شجاعة التغيير / البدايات الجديدة",
+    "title": "الباب الثاني",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "طرق شاب باباً مهنياً مراراً ولم يجد رداً، فظن أن الطريق أُغلق نهائياً.",
+        "visual_description": "شاب يقف أمام باب مغلق في ممر طويل."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "جلس ليكتب المهارات التي اكتسبها من المحاولة نفسها لا النتيجة فقط.",
+        "visual_description": "قائمة مهارات تُكتب بهدوء في دفتر."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "تقدّم لمجال مجاور يجمع بين خبرته السابقة وقدرته على حل المشكلات الميدانية.",
+        "visual_description": "مقابلة قصيرة بنبرة واثقة ومتزنة."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "قُبل في الفرصة الجديدة التي تناسب طبعه أكثر من الباب الأول.",
+        "visual_description": "شاب يبتسم وهو يغادر بمستند التعيين."
+      }
+    ],
+    "moral": "أحياناً لا يكون الرفض نهاية الطريق، بل توجيهاً إلى باب أنسب."
+  },
+  {
+    "id": 15,
+    "app_name": "كوكب القيم",
+    "category": "شجاعة التغيير / البدايات الجديدة",
+    "title": "أول سطر بعد التردد",
+    "duration_sec": 45,
+    "scenes": [
+      {
+        "scene_number": 1,
+        "stage": "البداية (Hook)",
+        "narration": "انتظر كاتب «الإلهام المثالي» لبدء مشروعه، فمرت الأشهر والصفحة بيضاء.",
+        "visual_description": "مؤشر وامض على شاشة فارغة ليلاً."
+      },
+      {
+        "scene_number": 2,
+        "stage": "التصاعد",
+        "narration": "اتفق مع نفسه على كتابة فقرة رديئة غير قابلة للنشر لمدة عشر دقائق فقط.",
+        "visual_description": "يدان تتحركان بسرعة على لوحة المفاتيح."
+      },
+      {
+        "scene_number": 3,
+        "stage": "الذروة",
+        "narration": "بعد أن انكسر حاجز البداية، ظهرت فكرة قوية لم تكن لتخطر بباله وهو متردد.",
+        "visual_description": "تعديلات حية تُضاف إلى النص."
+      },
+      {
+        "scene_number": 4,
+        "stage": "النهاية",
+        "narration": "اكتملت المسودة الأولى لأن الحركة سبقت الكمال.",
+        "visual_description": "ملف محفوظ وعلامة إتمام."
+      }
+    ],
+    "moral": "ابدأ بما هو متاح اليوم؛ التحسين يأتي بعد الحركة لا قبلها."
+  }
+];
+    const STORAGE_FAV_KEY = "kawkab_qiyam_favs_v2";
 
-        card.innerHTML = `
-          <div class="lib-cover">
-            ${coverBg}
-            <div class="lib-cover-emoji">${renderStickerItem(s.emoji || "📖")}</div>
-            ${s.locked ? `<span class="lock-badge">🔒 أصلية</span>` : `<span class="lock-badge" style="background:#3b5246;">قصة مستخدم</span>`}
-          </div>
-          <div class="lib-body">
-            <div class="lib-meta"><span>${s.valueTag || "قيمة"}</span><span>${ageText(s.ageGroup)}</span></div>
-            <div class="lib-title">${s.title}</div>
-            <div class="lib-desc">${s.desc || (s.scenes[0]?.text?.slice(0, 75) + "...")}</div>
-            <div class="lib-foot"><span>${s.scenes.length} مشاهد</span>${ownerBtns}</div>
-          </div>`;
-        card.onclick = () => openStory(s.id);
-        grid.appendChild(card);
-      });
-    }
-
-    window.ownerOpenStory = (id) => {
-      openStory(id);
-      document.getElementById("btnEditScene").click();
+    let state = {
+      search: "",
+      category: "ALL",
+      onlyFavs: false,
+      favorites: JSON.parse(localStorage.getItem(STORAGE_FAV_KEY) || "[]"),
+      activeStory: null,
+      sceneIndex: 0
     };
 
-    window.deleteStoryById = (id) => {
-      const idx = userStories.findIndex((x) => x.id === id);
-      if (idx !== -1) {
-        userStories.splice(idx, 1);
-        saveAll();
-        renderLibrary();
-        showToast("تم حذف قصة المستخدم");
+    const grid = document.getElementById("storiesGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const favFilterBtn = document.getElementById("favFilterBtn");
+    const statsBadge = document.getElementById("statsBadge");
+    const modal = document.getElementById("studioModal");
+
+    function initCategories() {
+      const categories = [...new Set(KAWKAB_STORIES_V2.map(s => s.category))];
+      categories.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        categorySelect.appendChild(opt);
+      });
+      statsBadge.textContent = `${KAWKAB_STORIES_V2.length} قصة كاملة • ${categories.length} فئات`;
+    }
+
+    function toggleFav(id) {
+      if (state.favorites.includes(id)) {
+        state.favorites = state.favorites.filter(x => x !== id);
       } else {
-        showToast("لا يمكن حذف قصة أصلية من الحزمة الثابتة");
+        state.favorites.push(id);
       }
-    };
-
-    function openStory(id) {
-      activeStoryId = id;
-      activeSceneIndex = 0;
-      document.getElementById("libraryView").style.display = "none";
-      document.getElementById("readerView").classList.add("active");
-      document.getElementById("btnBackLibrary").style.display = "inline-flex";
-      renderReader();
+      localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(state.favorites));
+      renderGrid();
     }
 
-    function backToLibrary() {
-      window.speechSynthesis?.cancel();
-      activeStoryId = null;
-      document.getElementById("readerView").classList.remove("active");
-      document.getElementById("libraryView").style.display = "block";
-      document.getElementById("btnBackLibrary").style.display = "none";
-      renderLibrary();
-    }
-
-    function currentStory() {
-      return allStories().find((s) => s.id === activeStoryId);
-    }
-
-    function renderReader() {
-      const st = currentStory();
-      if (!st) return backToLibrary();
-      if (activeSceneIndex >= st.scenes.length) activeSceneIndex = 0;
-      const sc = st.scenes[activeSceneIndex];
-
-      const card = document.getElementById("storyCard");
-      card.style.animation = "none"; void card.offsetWidth; card.style.animation = "fadeScene 0.3s ease";
-
-      const bgHtml = sc.customImage
-        ? `<img class="bg-img" src="${sc.customImage}" alt="${sc.title}"/>`
-        : renderDrawnBg(sc.bgId ?? st.bgId ?? 0);
-      const stickerHtml = (sc.stickers && sc.stickers.length)
-        ? `<div class="sticker-overlay">${sc.stickers.map((e) => `<span class="sticker-chip">${renderStickerItem(e)}</span>`).join("")}</div>` : "";
-      document.getElementById("artBox").innerHTML = bgHtml + stickerHtml;
-
-      document.getElementById("metaTag").textContent = `${st.title} · ${activeSceneIndex + 1} / ${st.scenes.length}`;
-      document.getElementById("ageBadge").textContent = ageText(st.ageGroup);
-      document.getElementById("sceneHeading").textContent = sc.title;
-      document.getElementById("sceneProse").textContent = sc.text;
-      document.getElementById("reflectionBox").textContent = sc.note ? `تأمل: ${sc.note}` : "";
-      document.getElementById("reflectionBox").style.display = sc.note ? "block" : "none";
-      document.getElementById("progressFill").style.width = `${((activeSceneIndex + 1) / st.scenes.length) * 100}%`;
-
-      document.getElementById("btnPrev").disabled = activeSceneIndex === 0;
-      document.getElementById("btnNext").disabled = activeSceneIndex === st.scenes.length - 1;
-
-      const canEdit = !st.locked || isOwner;
-      document.getElementById("sceneManageBtns").style.display = canEdit ? "flex" : "none";
-    }
-
-    function renderStickerPage() {
-      const perPage = 100;
-      const totalPages = Math.ceil(ALL_STICKERS.length / perPage);
-      stPage = Math.max(0, Math.min(totalPages - 1, stPage));
-      document.getElementById("stPageInfo").textContent = `${stPage + 1}/${totalPages}`;
-      const grid = document.getElementById("stickerGrid");
-      grid.innerHTML = "";
-      ALL_STICKERS.slice(stPage * perPage, (stPage + 1) * perPage).forEach((em) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "sticker-btn" + (chosenStickers.includes(em) ? " selected" : "");
-        b.textContent = em;
-        b.onclick = () => {
-          if (chosenStickers.includes(em)) chosenStickers = chosenStickers.filter((x) => x !== em);
-          else chosenStickers.push(em);
-          renderStickerPage();
-          renderSelectedStickers();
-        };
-        grid.appendChild(b);
+    function renderGrid() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = KAWKAB_STORIES_V2.filter(s => {
+        const matchCat = state.category === "ALL" || s.category === state.category;
+        const matchFav = !state.onlyFavs || state.favorites.includes(s.id);
+        const hay = `${s.title} ${s.category} ${s.moral} ${s.scenes.map(sc => sc.narration).join(" ")}`.toLowerCase();
+        const matchSearch = !q || hay.includes(q);
+        return matchCat && matchFav && matchSearch;
       });
-    }
 
-    function renderSelectedStickers() {
-      const bar = document.getElementById("selectedStickersBar");
-      if (!chosenStickers.length) {
-        bar.innerHTML = `<span style="font-size:0.8rem; color:var(--ink-muted);">لم يتم اختيار ملصقات بعد</span>`;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p class="moral">لا توجد قصص مطابقة للبحث الحالي.</p></div>`;
         return;
       }
-      bar.innerHTML = "";
-      chosenStickers.forEach((em) => {
-        const chip = document.createElement("span");
-        chip.className = "sticker-chip";
-        chip.style.fontSize = "1.25rem";
-        chip.style.cursor = "pointer";
-        chip.title = "اضغط لإزالة الملصق";
-        chip.innerHTML = renderStickerItem(em);
-        chip.onclick = () => {
-          chosenStickers = chosenStickers.filter((x) => x !== em);
-          renderSelectedStickers();
-          renderStickerPage();
-        };
-        bar.appendChild(chip);
-      });
+
+      grid.innerHTML = filtered.map(s => {
+        const isFav = state.favorites.includes(s.id);
+        return `
+          <article class="card">
+            <div class="meta">
+              <span class="cat">${s.category}</span>
+              <span>~${s.duration_sec} ثانية • ${s.scenes.length} مشاهد</span>
+            </div>
+            <h2>${s.id}. ${s.title}</h2>
+            <p class="moral"><strong>العبرة:</strong> ${s.moral}</p>
+            <div class="actions">
+              <button class="primary" type="button" onclick="openStudio(${s.id})">فتح في الاستوديو</button>
+              <button type="button" onclick="toggleFav(${s.id})">${isFav ? "★ مفضلة" : "☆ حفظ"}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function renderBgPage() {
-      const cat = document.getElementById("bgCategory").value;
-      const startBase = cat === "all" ? 0 : Number(cat) * 200;
-      const totalItems = cat === "all" ? 1000 : 200;
-      const perPage = 40;
-      const totalPages = Math.ceil(totalItems / perPage);
-      bgPage = Math.max(0, Math.min(totalPages - 1, bgPage));
-      document.getElementById("bgPageInfo").textContent = `${bgPage + 1}/${totalPages}`;
+    function openStudio(id) {
+      const story = KAWKAB_STORIES_V2.find(s => s.id === id);
+      if (!story) return;
+      state.activeStory = story;
+      state.sceneIndex = 0;
+      document.getElementById("modalTitle").textContent = `${story.id}. ${story.title}`;
+      document.getElementById("modalMeta").textContent = `${story.app_name} • ${story.category} • ~${story.duration_sec} ثانية`;
+      document.getElementById("modalMoral").innerHTML = `<strong>العبرة الختامية:</strong> ${story.moral}`;
+      renderScene();
+      modal.classList.add("open");
+    }
 
-      const grid = document.getElementById("bgGrid");
-      grid.innerHTML = "";
-      const start = startBase + bgPage * perPage;
-      const end = Math.min(startBase + totalItems, start + perPage);
-      for (let id = start; id < end; id++) {
-        const div = document.createElement("div");
-        div.className = "bg-thumb" + (selectedBgId === id && !uploadedBgUrl ? " selected" : "");
-        div.innerHTML = `${renderDrawnBg(id)}<span class="bg-num">#${id + 1}</span>`;
-        div.onclick = () => {
-          selectedBgId = id;
-          uploadedBgUrl = "";
-          document.getElementById("bgUrlInput").value = "";
-          document.getElementById("selectedBgLabel").textContent = `لوحة مرسومة #${id + 1}`;
-          renderBgPage();
-        };
-        grid.appendChild(div);
+    function renderScene() {
+      const story = state.activeStory;
+      if (!story) return;
+      const sc = story.scenes[state.sceneIndex];
+      document.getElementById("sceneStage").textContent = `المشهد ${sc.scene_number} — ${sc.stage}`;
+      document.getElementById("sceneNarration").textContent = sc.narration;
+      document.getElementById("sceneVisual").textContent = `وصف المشهد (Optimai Story): ${sc.visual_description}`;
+      document.getElementById("sceneCounter").textContent = `${state.sceneIndex + 1} / ${story.scenes.length}`;
+      document.getElementById("prevSceneBtn").disabled = state.sceneIndex === 0;
+      document.getElementById("nextSceneBtn").disabled = state.sceneIndex === story.scenes.length - 1;
+    }
+
+    document.getElementById("prevSceneBtn").addEventListener("click", () => {
+      if (state.sceneIndex > 0) { state.sceneIndex--; renderScene(); }
+    });
+    document.getElementById("nextSceneBtn").addEventListener("click", () => {
+      if (state.activeStory && state.sceneIndex < state.activeStory.scenes.length - 1) {
+        state.sceneIndex++;
+        renderScene();
       }
-    }
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-    // Events
-    document.getElementById("btnBackLibrary").onclick = backToLibrary;
-    document.getElementById("searchInput").oninput = renderLibrary;
-    document.querySelectorAll(".age-pill").forEach((pill) => {
-      pill.onclick = () => { prefs.age = pill.dataset.age; saveAll(); renderLibrary(); };
+    searchInput.addEventListener("input", (e) => { state.search = e.target.value; renderGrid(); });
+    categorySelect.addEventListener("change", (e) => { state.category = e.target.value; renderGrid(); });
+    favFilterBtn.addEventListener("click", () => {
+      state.onlyFavs = !state.onlyFavs;
+      favFilterBtn.classList.toggle("active", state.onlyFavs);
+      renderGrid();
     });
 
-    document.getElementById("btnPrev").onclick = () => { if (activeSceneIndex > 0) { window.speechSynthesis?.cancel(); activeSceneIndex--; renderReader(); } };
-    document.getElementById("btnNext").onclick = () => {
-      const st = currentStory();
-      if (st && activeSceneIndex < st.scenes.length - 1) { window.speechSynthesis?.cancel(); activeSceneIndex++; renderReader(); }
-    };
-
-    document.getElementById("btnSpeak").onclick = () => {
-      if (!("speechSynthesis" in window)) return showToast("المتصفح لا يدعم القراءة الصوتية");
-      window.speechSynthesis.cancel();
-      const sc = currentStory().scenes[activeSceneIndex];
-      const u = new SpeechSynthesisUtterance(`${sc.title}. ${sc.text}`);
-      u.lang = prefs.lang === "en" ? "en-US" : "ar-SA";
-      window.speechSynthesis.speak(u);
-    };
-
-    document.getElementById("btnLang").onclick = () => {
-      prefs.lang = prefs.lang === "ar" ? "en" : "ar";
-      saveAll(); applyThemeAndLang();
-      activeStoryId ? renderReader() : renderLibrary();
-    };
-
-    document.getElementById("openDrawer").onclick = () => document.getElementById("drawerBackdrop").classList.add("open");
-    document.getElementById("closeDrawer").onclick = () => document.getElementById("drawerBackdrop").classList.remove("open");
-    document.getElementById("drawerBackdrop").onclick = (e) => { if (e.target.id === "drawerBackdrop") document.getElementById("drawerBackdrop").classList.remove("open"); };
-
-    window.setTheme = (t) => { prefs.theme = t; saveAll(); applyThemeAndLang(); };
-    window.changeFont = (d) => { prefs.fontScale = d === 0 ? 1 : Math.min(1.4, Math.max(0.85, (prefs.fontScale || 1) + d)); saveAll(); applyThemeAndLang(); };
-
-    // Owner mode
-    document.getElementById("btnOwner").onclick = () => {
-      if (isOwner) { isOwner = false; applyThemeAndLang(); activeStoryId ? renderReader() : renderLibrary(); showToast("تم الخروج من وضع المالك"); }
-      else { document.getElementById("ownerPinInput").value = ""; document.getElementById("ownerModal").classList.add("open"); }
-    };
-    document.getElementById("closeOwner").onclick = () => document.getElementById("ownerModal").classList.remove("open");
-    document.getElementById("confirmOwner").onclick = () => {
-      if (document.getElementById("ownerPinInput").value === OWNER_PIN) {
-        isOwner = true;
-        document.getElementById("ownerModal").classList.remove("open");
-        applyThemeAndLang();
-        activeStoryId ? renderReader() : renderLibrary();
-        showToast("تم تفعيل وضع المالك — يمكنك تعديل وحذف القصص");
-      } else showToast("رمز المالك غير صحيح");
-    };
-
-    // Studio Editor
-    const editorModal = document.getElementById("editorModal");
-    document.getElementById("openAddModal").onclick = () => {
-      editingSceneId = null; uploadedBgUrl = ""; chosenStickers = []; selectedBgId = 0; stPage = 0; bgPage = 0;
-      const st = currentStory();
-      document.getElementById("editorTitle").textContent = "استوديو صناعة القصة";
-      document.getElementById("addMode").disabled = false;
-      document.getElementById("addMode").value = (st && (!st.locked || isOwner)) ? "scene" : "story";
-      document.getElementById("storyTitleField").style.display = document.getElementById("addMode").value === "story" ? "block" : "none";
-      document.getElementById("newStoryTitle").value = "";
-      document.getElementById("sceneTitleInput").value = "";
-      document.getElementById("sceneTextInput").value = "";
-      document.getElementById("sceneNoteInput").value = "";
-      document.getElementById("bgUrlInput").value = "";
-      document.getElementById("stickerUrlInput").value = "";
-      document.getElementById("photoInput").value = "";
-      document.getElementById("selectedBgLabel").textContent = "لوحة مرسومة #1";
-      document.getElementById("stickerPickerBox").style.display = "none";
-      document.getElementById("bgPickerBox").style.display = "none";
-      renderSelectedStickers();
-      editorModal.classList.add("open");
-    };
-
-    document.getElementById("addMode").onchange = (e) => {
-      document.getElementById("storyTitleField").style.display = e.target.value === "story" ? "block" : "none";
-    };
-
-    document.getElementById("btnToggleStickers").onclick = () => {
-      const box = document.getElementById("stickerPickerBox");
-      const open = box.style.display === "none";
-      box.style.display = open ? "block" : "none";
-      if (open) renderStickerPage();
-    };
-    document.getElementById("btnStPrev").onclick = () => { stPage--; renderStickerPage(); };
-    document.getElementById("btnStNext").onclick = () => { stPage++; renderStickerPage(); };
-
-    document.getElementById("btnAddStickerUrl").onclick = () => {
-      const url = document.getElementById("stickerUrlInput").value.trim();
-      if (!url.startsWith("http")) return showToast("أدخل رابطاً يبدأ بـ https://");
-      chosenStickers.push(url);
-      document.getElementById("stickerUrlInput").value = "";
-      renderSelectedStickers();
-      showToast("تمت إضافة الملصق من الإنترنت");
-    };
-
-    document.getElementById("btnToggleBgs").onclick = () => {
-      const box = document.getElementById("bgPickerBox");
-      const open = box.style.display === "none";
-      box.style.display = open ? "block" : "none";
-      if (open) renderBgPage();
-    };
-    document.getElementById("bgCategory").onchange = () => { bgPage = 0; renderBgPage(); };
-    document.getElementById("btnBgPrev").onclick = () => { bgPage--; renderBgPage(); };
-    document.getElementById("btnBgNext").onclick = () => { bgPage++; renderBgPage(); };
-
-    document.getElementById("btnApplyBgUrl").onclick = () => {
-      const url = document.getElementById("bgUrlInput").value.trim();
-      if (!url.startsWith("http")) return showToast("أدخل رابط صورة يبدأ بـ https://");
-      uploadedBgUrl = url;
-      document.getElementById("selectedBgLabel").textContent = "صورة من الإنترنت";
-      showToast("تم اعتماد الخلفية من الإنترنت");
-    };
-
-    document.getElementById("photoInput").onchange = (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement("canvas");
-          const scale = Math.min(1, 900 / img.width);
-          c.width = img.width * scale; c.height = img.height * scale;
-          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-          uploadedBgUrl = c.toDataURL("image/jpeg", 0.78);
-          document.getElementById("selectedBgLabel").textContent = "صورة من الجهاز";
-          showToast("تم تجهيز الصورة");
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    };
-
-    document.getElementById("btnSmartAssist").onclick = () => {
-      const age = document.getElementById("sceneAge").value;
-      const samples = {
-        under18: { t: "الخطوة الصغيرة", x: "في صباح المدرسة، وجد صديقنا موقفاً بسيطاً يحتاج شجاعة وصدقاً، فقرر أن يختار الصواب رغم صعوبته، فعاد إلى بيته مبتسماً ومطمئناً.", n: "ما القرار الصحيح الذي تفتخر به؟" },
-        "18plus": { t: "لحظة وعي", x: "بين سرعة الحياة وضغوط العمل، توقف قليلاً ليعيد ترتيب أولوياته؛ أدرك أن الإحسان المتوازن هو ما يصنع أثراً يدوم في الناس والقلب.", n: "كيف نحافظ على هدوئنا عند اتخاذ القرارات؟" },
-        family: { t: "دفء اللقاء", x: "اجتمعت العائلة حول كوب شاي دافئ، وتبادل الجميع حكاية جميلة من يومهم؛ فكانت تلك الدقائق البسيطة أغلى من كل الهدايا.", n: "ما أجمل موقف مرّ بك اليوم؟" }
-      };
-      const s = samples[age] || samples.family;
-      if (!document.getElementById("sceneTitleInput").value.trim()) document.getElementById("sceneTitleInput").value = s.t;
-      document.getElementById("sceneTextInput").value = s.x;
-      document.getElementById("sceneNoteInput").value = s.n;
-      showToast("تم توليد مسودة مشهد جاهزة للتعديل");
-    };
-
-    document.getElementById("btnEditScene").onclick = () => {
-      const st = currentStory();
-      if (!st || (st.locked && !isOwner)) return showToast("هذه القصة محمية للمالك فقط");
-      const sc = st.scenes[activeSceneIndex];
-      editingSceneId = sc.id;
-      uploadedBgUrl = sc.customImage || "";
-      selectedBgId = sc.bgId ?? st.bgId ?? 0;
-      chosenStickers = [...(sc.stickers || [])];
-      document.getElementById("editorTitle").textContent = "تعديل المشهد";
-      document.getElementById("addMode").disabled = true;
-      document.getElementById("storyTitleField").style.display = "none";
-      document.getElementById("sceneAge").value = st.ageGroup;
-      document.getElementById("sceneTitleInput").value = sc.title;
-      document.getElementById("sceneTextInput").value = sc.text;
-      document.getElementById("sceneNoteInput").value = sc.note || "";
-      document.getElementById("selectedBgLabel").textContent = uploadedBgUrl ? "صورة مخصصة" : `لوحة مرسومة #${selectedBgId + 1}`;
-      renderSelectedStickers();
-      editorModal.classList.add("open");
-    };
-
-    document.getElementById("closeEditor").onclick = () => editorModal.classList.remove("open");
-    document.getElementById("saveEditor").onclick = () => {
-      const title = document.getElementById("sceneTitleInput").value.trim();
-      const text = document.getElementById("sceneTextInput").value.trim();
-      if (!title || !text) return showToast("يرجى إدخال عنوان ونص المشهد");
-      const note = document.getElementById("sceneNoteInput").value.trim();
-      const ageGroup = document.getElementById("sceneAge").value;
-
-      if (editingSceneId) {
-        const st = currentStory();
-        const sc = st.scenes[activeSceneIndex];
-        sc.title = title; sc.text = text; sc.note = note;
-        sc.bgId = selectedBgId; sc.customImage = uploadedBgUrl; sc.stickers = [...chosenStickers];
-        saveAll(); renderReader(); showToast("تم حفظ التعديل");
-      } else if (document.getElementById("addMode").value === "story") {
-        const stTitle = document.getElementById("newStoryTitle").value.trim() || title;
-        const newSt = {
-          id: "usr-" + Date.now(), locked: false, ageGroup, valueTag: "قصة مستخدم",
-          emoji: chosenStickers[0] || "📖", bgId: selectedBgId, coverUrl: uploadedBgUrl || "",
-          title: stTitle, desc: text.slice(0, 80),
-          scenes: [{ id: "sc-" + Date.now(), title, text, note, bgId: selectedBgId, customImage: uploadedBgUrl, stickers: [...chosenStickers] }]
-        };
-        userStories.push(newSt);
-        saveAll(); openStory(newSt.id); showToast("تم حفظ القصة داخل التطبيق");
-      } else {
-        const st = currentStory();
-        if (!st || (st.locked && !isOwner)) return showToast("لا يمكن إضافة مشهد لقصة أصلية بدون وضع المالك");
-        st.scenes.push({ id: "sc-" + Date.now(), title, text, note, bgId: selectedBgId, customImage: uploadedBgUrl, stickers: [...chosenStickers] });
-        activeSceneIndex = st.scenes.length - 1;
-        saveAll(); renderReader(); showToast("تمت إضافة المشهد");
-      }
-      editorModal.classList.remove("open");
-    };
-
-    document.getElementById("btnDeleteScene").onclick = () => {
-      const st = currentStory();
-      if (!st || (st.locked && !isOwner)) return showToast("هذه القصة محمية للمالك فقط");
-      if (st.scenes.length <= 1) return showToast("لا يمكن حذف آخر مشهد في القصة");
-      st.scenes.splice(activeSceneIndex, 1);
-      activeSceneIndex = Math.max(0, activeSceneIndex - 1);
-      saveAll(); renderReader(); showToast("تم حذف المشهد");
-    };
-
-    document.getElementById("btnSavePng").onclick = () => {
-      const st = currentStory();
-      const sc = st.scenes[activeSceneIndex];
-      const c = document.createElement("canvas");
-      c.width = 1080; c.height = 1080;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = "#f7f4ee"; ctx.fillRect(0, 0, 1080, 1080);
-      ctx.fillStyle = "#3b5246"; ctx.fillRect(0, 0, 1080, 110);
-      ctx.fillStyle = "#fffdf9"; ctx.font = "bold 36px Cairo, sans-serif"; ctx.textAlign = "right";
-      ctx.fillText(`كوكب القيم · ${ageText(st.ageGroup)}`, 1020, 68);
-      const emojisOnly = (sc.stickers || []).filter((x) => !String(x).startsWith("http") && !String(x).startsWith("data:"));
-      if (emojisOnly.length) { ctx.font = "64px serif"; ctx.fillText(emojisOnly.slice(0,4).join(" "), 1020, 210); }
-      ctx.fillStyle = "#a67c37"; ctx.font = "bold 28px Cairo, sans-serif";
-      ctx.fillText(st.title, 1020, 285);
-      ctx.fillStyle = "#1f1e1c"; ctx.font = "bold 52px Amiri, serif";
-      ctx.fillText(sc.title, 1020, 365);
-      ctx.fillStyle = "#2c2a27"; ctx.font = "36px Amiri, serif";
-      let line = "", y = 455;
-      for (const w of sc.text.split(" ")) {
-        const test = line ? line + " " + w : w;
-        if (ctx.measureText(test).width > 920) { ctx.fillText(line, 1020, y); line = w; y += 60; }
-        else line = test;
-      }
-      if (line) ctx.fillText(line, 1020, y);
-      ctx.fillStyle = "#5f5b53"; ctx.font = "26px Cairo, sans-serif";
-      ctx.fillText("إعداد وتطوير: ساجد صاحب أحمد", 1020, 1015);
-      const a = document.createElement("a"); a.download = "kawkab-alqiyam-card.png"; a.href = c.toDataURL("image/png"); a.click();
-      showToast("تم حفظ البطاقة PNG");
-    };
-
-    document.getElementById("btnPrint").onclick = () => window.print();
-    document.getElementById("btnShare").onclick = async () => {
-      const st = currentStory(); const sc = st.scenes[activeSceneIndex];
-      const text = `${sc.title} — ${st.title}\n\n${sc.text}\n\nكوكب القيم | ساجد صاحب أحمد`;
-      if (navigator.share) { try { await navigator.share({ title: sc.title, text, url: location.href }); return; } catch {} }
-      await navigator.clipboard?.writeText(text);
-      showToast("تم نسخ نص المشهد للمشاركة");
-    };
-
-    document.getElementById("btnExportJson").onclick = () => {
-      const blob = new Blob([JSON.stringify(userStories, null, 2)], { type: "application/json" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "kawkab-alqiyam-user-stories.json"; a.click();
-      showToast("تم تصدير قصص المستخدمين");
-    };
-    document.getElementById("btnImportJson").onclick = () => document.getElementById("importFileInput").click();
-    document.getElementById("importFileInput").onchange = (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const parsed = JSON.parse(r.result);
-          if (!Array.isArray(parsed)) throw new Error();
-          userStories = parsed; saveAll(); renderLibrary(); showToast("تم استيراد القصص");
-        } catch { showToast("ملف JSON غير صالح"); }
-      };
-      r.readAsText(f);
-    };
-
-    let deferredPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
-    document.getElementById("btnInstall").onclick = async () => {
-      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
-      else showToast("من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية");
-    };
+    window.stories = KAWKAB_STORIES_V2;
+    initCategories();
+    renderGrid();
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg; t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
-    }
-
-    applyThemeAndLang();
-    renderLibrary();
   </script>
 </body>
 </html>
