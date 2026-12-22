@@ -531,7 +531,7 @@
             <button type="button" id="openDrawerBtn" class="mobile-only">☰ الفهرس</button>
             <div class="brand">
               <h1>كوكب القيم</h1>
-              <p>إعداد وتطوير: ساجد صاحب أحمد • v3.2</p>
+              <p>إعداد وتطوير: ساجد صاحب أحمد • v3.4</p>
             </div>
           </div>
           <div class="header-actions">
@@ -540,6 +540,7 @@
               <option value="sage">هادئ أخضر</option>
               <option value="night">ليلي مريح</option>
             </select>
+            <button type="button" id="installAppBtn" style="display:none;">⬇ تثبيت التطبيق</button>
             <button type="button" id="openBuilderBtn" class="primary">+ إنشاء قصة</button>
           </div>
         </div>
@@ -548,6 +549,9 @@
           <input id="searchInput" type="search" placeholder="ابحث بعنوان قصة، قيمة، فصل، أو عبرة..." />
           <select id="categorySelect" aria-label="اختيار الفئة"></select>
           <button id="favFilterBtn" type="button">★ المفضلة</button>
+          <button id="exportStoriesBtn" type="button">تصدير قصصي</button>
+          <label for="importStoriesInput" style="display:inline-flex;align-items:center;cursor:pointer;padding:9px 12px;border-radius:11px;border:1px solid var(--border);background:var(--surface);font-size:0.89rem;">استيراد</label>
+          <input id="importStoriesInput" type="file" accept=".json,application/json" style="display:none;" />
           <button id="statsBadge" type="button" style="cursor:default;pointer-events:none;"></button>
         </div>
 
@@ -599,6 +603,7 @@
             <button type="button" id="playAudioBtn" class="primary">▶ قراءة صوتية</button>
             <button type="button" id="stopAudioBtn">⏹ إيقاف</button>
             <button type="button" id="autoAdvanceBtn">⟳ انتقال تلقائي</button>
+            <select id="voiceSelect" aria-label="اختيار الصوت"><option value="">الصوت الافتراضي</option></select>
             <select id="speechRateSelect" aria-label="سرعة القراءة">
               <option value="0.85">0.85x</option>
               <option value="1" selected>1.0x</option>
@@ -1231,10 +1236,8 @@
       { id: "stars", label: "سماء ونجوم" }
     ];
 
-    function getArtSvg(key = "lantern", sceneNum = 1) {
-      const stageAngle = ((sceneNum - 1) * 45) % 360;
-      const shiftX = ((sceneNum - 1) * 28) % 90;
-      const hueShift = (sceneNum - 1) * 14;
+    function getArtSvg(key = "lantern", sceneNum = 1, storyId = 1) {
+      const idNum = Number(storyId) || 1;
       const palettes = {
         lantern: ["#1d6b61", "#d99b52", "#f6f1e7"],
         garden: ["#2c6e59", "#8ab17d", "#eaf0ec"],
@@ -1243,56 +1246,49 @@
         stars: ["#132638", "#e5b869", "#dbe7f0"]
       };
       const [c1, c2, c3] = palettes[key] || palettes.lantern;
-      if (key === "lantern") {
-        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="filter:hue-rotate(${hueShift}deg)">
-          <rect width="600" height="220" fill="${c1}" opacity="0.22"/>
-          <circle cx="120" cy="60" r="24" fill="${c2}" opacity="0.55"/>
-          <circle cx="300" cy="95" r="46" fill="${c2}" opacity="0.7"/>
-          <circle cx="470" cy="70" r="28" fill="${c2}" opacity="0.5"/>
-          <circle cx="210" cy="145" r="18" fill="${c3}" opacity="0.45"/>
-          <circle cx="395" cy="150" r="20" fill="${c3}" opacity="0.4"/>
-          <path d="M0 190 Q150 155 300 185 T600 180 L600 220 L0 220 Z" fill="${c1}" opacity="0.42"/>
-          <polygon points="${80 + shiftX},0 ${170 + shiftX},0 ${120 + shiftX},220 ${30 + shiftX},220" fill="${c3}" opacity="0.12" transform="rotate(${stageAngle * 0.04} 300 110)"/>
-        </svg>`;
-      }
-      if (key === "garden") {
-        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="filter:hue-rotate(${hueShift}deg)">
-          <rect width="600" height="220" fill="${c2}" opacity="0.24"/>
-          <circle cx="480" cy="52" r="28" fill="${c3}" opacity="0.7"/>
-          <path d="M0 175 Q140 120 290 165 T600 150 L600 220 L0 220 Z" fill="${c1}" opacity="0.42"/>
-          <rect x="135" y="100" width="14" height="75" rx="6" fill="#5a4638"/>
-          <circle cx="142" cy="86" r="40" fill="${c1}" opacity="0.65"/>
-          <rect x="385" y="112" width="12" height="60" rx="6" fill="#5a4638"/>
-          <circle cx="391" cy="98" r="32" fill="${c2}" opacity="0.75"/>
-        </svg>`;
-      }
-      if (key === "book") {
-        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="filter:hue-rotate(${hueShift}deg)">
-          <rect width="600" height="220" fill="${c1}" opacity="0.2"/>
-          <rect x="170" y="70" width="125" height="100" rx="10" fill="${c3}" stroke="${c1}" stroke-width="3"/>
-          <rect x="305" y="70" width="125" height="100" rx="10" fill="${c3}" stroke="${c1}" stroke-width="3"/>
-          <circle cx="300" cy="55" r="22" fill="${c2}" opacity="0.75"/>
-          <line x1="190" y1="100" x2="275" y2="100" stroke="${c1}" stroke-width="3" opacity="0.45"/>
-          <line x1="190" y1="120" x2="265" y2="120" stroke="${c1}" stroke-width="3" opacity="0.35"/>
-          <line x1="325" y1="100" x2="410" y2="100" stroke="${c1}" stroke-width="3" opacity="0.45"/>
-        </svg>`;
-      }
-      if (key === "door") {
-        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="filter:hue-rotate(${hueShift}deg)">
-          <rect width="600" height="220" fill="${c1}" opacity="0.18"/>
-          <path d="M235 205 L235 90 A65 65 0 0 1 365 90 L365 205 Z" fill="${c2}" opacity="0.45" stroke="${c1}" stroke-width="4"/>
-          <circle cx="340" cy="140" r="6" fill="${c1}"/>
-          <circle cx="300" cy="95" r="30" fill="${c3}" opacity="0.6"/>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="filter:hue-rotate(${hueShift}deg)">
-        <rect width="600" height="220" fill="${c1}" opacity="0.3"/>
-        <circle cx="460" cy="58" r="26" fill="${c2}" opacity="0.85"/>
-        <circle cx="140" cy="55" r="4" fill="${c3}"/>
-        <circle cx="220" cy="88" r="3" fill="${c3}"/>
-        <circle cx="310" cy="42" r="5" fill="${c3}"/>
-        <circle cx="385" cy="105" r="3" fill="${c3}"/>
-        <path d="M0 185 Q180 140 360 175 T600 165 L600 220 L0 220 Z" fill="${c1}" opacity="0.45"/>
+      const skyShift = ((sceneNum - 1) * 18) % 70;
+      const sunX = 110 + ((sceneNum * 115 + idNum * 37) % 380);
+      const sunY = 52 + ((sceneNum * 19) % 45);
+
+      const motifByStory = {
+        1: `<rect x="40" y="120" width="520" height="24" rx="5" fill="${c1}" opacity="0.72"/>
+            <path d="M120 120 L120 82 M120 96 L152 78 M120 104 L92 88" stroke="#5a4638" stroke-width="5" stroke-linecap="round"/>
+            <path d="M460 120 L460 76 M460 94 L494 74 M460 102 L430 85" stroke="#5a4638" stroke-width="5" stroke-linecap="round"/>`,
+        2: `<rect x="235" y="54" width="130" height="145" rx="10" fill="${c3}" stroke="${c1}" stroke-width="5"/>
+            <circle cx="338" cy="130" r="8" fill="${c2}"/>
+            <circle cx="170" cy="150" r="22" fill="none" stroke="${c2}" stroke-width="5"/>
+            <rect x="192" y="145" width="42" height="10" rx="4" fill="${c2}"/>`,
+        3: `<rect x="175" y="68" width="250" height="118" rx="12" fill="${c3}" stroke="${c1}" stroke-width="4"/>
+            <path d="M180 74 L300 136 L420 74" fill="none" stroke="${c2}" stroke-width="5" stroke-linejoin="round"/>`,
+        4: `<circle cx="300" cy="118" r="66" fill="${c3}" stroke="${c1}" stroke-width="6"/>
+            <line x1="300" y1="118" x2="300" y2="76" stroke="${c1}" stroke-width="5" stroke-linecap="round"/>
+            <line x1="300" y1="118" x2="338" y2="118" stroke="${c2}" stroke-width="5" stroke-linecap="round"/>`,
+        5: `<path d="M190 185 Q300 110 410 185 Z" fill="#6b7280" opacity="0.65"/>
+            <path d="M300 172 Q300 105 335 76" fill="none" stroke="#2c6e59" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="348" cy="76" rx="22" ry="11" fill="#8ab17d"/>`,
+        6: `<rect x="165" y="58" width="270" height="132" rx="10" fill="${c3}" stroke="${c1}" stroke-width="4"/>
+            <line x1="205" y1="98" x2="395" y2="98" stroke="${c1}" stroke-width="4" opacity="0.5"/>
+            <line x1="205" y1="128" x2="365" y2="128" stroke="${c2}" stroke-width="4" opacity="0.7"/>
+            <circle cx="392" cy="156" r="14" fill="none" stroke="${c2}" stroke-width="4"/>`
+      };
+
+      const extraMotif = motifByStory[idNum] || `
+        <rect x="180" y="72" width="240" height="106" rx="14" fill="${c3}" opacity="0.32" stroke="${c2}" stroke-width="3"/>
+        <circle cx="300" cy="125" r="28" fill="${c2}" opacity="0.65"/>
+      `;
+
+      return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky_${idNum}_${sceneNum}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}" stop-opacity="${0.22 + (sceneNum * 0.05)}"/>
+            <stop offset="100%" stop-color="${c2}" stop-opacity="${0.18 + ((sceneNum % 3) * 0.07)}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="220" fill="url(#sky_${idNum}_${sceneNum})"/>
+        <circle cx="${sunX}" cy="${sunY}" r="${22 + (sceneNum * 4)}" fill="${c2}" opacity="0.62"/>
+        <circle cx="${(sunX + 190) % 540 + 30}" cy="${40 + skyShift * 0.5}" r="14" fill="${c3}" opacity="0.45"/>
+        ${extraMotif}
+        <path d="M0 184 Q150 ${148 + (sceneNum * 6)} 300 176 T600 166 L600 220 L0 220 Z" fill="${c1}" opacity="0.46"/>
       </svg>`;
     }
 
@@ -1343,7 +1339,7 @@
       if (story.cover_image) {
         return `<img src="${story.cover_image}" alt="${story.title}" />`;
       }
-      return getArtSvg(defaultArtForStory(story), sceneNum);
+      return getArtSvg(defaultArtForStory(story), sceneNum, story.id);
     }
 
     function initFiltersAndIndex() {
@@ -1424,6 +1420,7 @@
               <div class="card-actions">
                 <button type="button" class="primary" data-open-id="${s.id}">فتح القصة</button>
                 <button type="button" data-fav-id="${s.id}">${isFav ? "★" : "☆"}</button>
+                ${String(s.id).startsWith("custom-") ? `<button type="button" data-del-id="${s.id}" title="حذف القصة">🗑</button>` : ""}
               </div>
             </div>
           </article>
@@ -1434,7 +1431,56 @@
       const openBtn = e.target.closest("[data-open-id]");
       if (openBtn) { openCover(openBtn.dataset.openId); return; }
       const favBtn = e.target.closest("[data-fav-id]");
-      if (favBtn) { toggleFav(favBtn.dataset.favId); }
+      if (favBtn) { toggleFav(favBtn.dataset.favId); return; }
+      const delBtn = e.target.closest("[data-del-id]");
+      if (delBtn) {
+        const id = delBtn.dataset.delId;
+        customStories = customStories.filter(x => String(x.id) !== String(id));
+        localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customStories));
+        initFiltersAndIndex();
+        renderGrid();
+        showToast("تم حذف القصة");
+      }
+    });
+
+    document.getElementById("exportStoriesBtn").addEventListener("click", () => {
+      if (!customStories.length) { showToast("لا توجد قصص مضافة للتصدير"); return; }
+      const blob = new Blob([JSON.stringify(customStories, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kawkab-custom-stories.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير قصصك");
+    });
+
+    document.getElementById("importStoriesInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result || "[]"));
+          if (!Array.isArray(imported)) throw new Error("invalid");
+          const normalized = imported
+            .filter(item => item && item.title && Array.isArray(item.scenes) && item.scenes.length)
+            .map((item, idx) => ({
+              ...item,
+              id: String(item.id || "").startsWith("custom-") ? item.id : `custom-${Date.now()}-${idx}`,
+              app_name: "كوكب القيم"
+            }));
+          customStories = [...normalized, ...customStories];
+          localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customStories));
+          initFiltersAndIndex();
+          renderGrid();
+          showToast(`تم استيراد ${normalized.length} قصة`);
+        } catch (_) {
+          showToast("ملف JSON غير صالح");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
     });
 
     // غلاف القصة + الاستوديو
@@ -1527,6 +1573,10 @@
       const utter = new SpeechSynthesisUtterance(txt);
       utter.lang = "ar-SA";
       utter.rate = Number(document.getElementById("speechRateSelect").value || 1);
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const selectedVoiceUri = document.getElementById("voiceSelect")?.value || "";
+      const chosenVoice = voices.find(v => v.voiceURI === selectedVoiceUri) || voices.find(v => /^ar/i.test(v.lang));
+      if (chosenVoice) utter.voice = chosenVoice;
       utter.onstart = () => {
         state.isSpeaking = true;
         document.getElementById("playAudioBtn").textContent = "⏸ جاري القراءة";
@@ -1718,14 +1768,70 @@
     document.getElementById("closeBuilderBtn").addEventListener("click", () => builderModal.classList.remove("open"));
     document.getElementById("addChapterBtn").addEventListener("click", () => { builderChapters.push({ stage: `فصل ${builderChapters.length + 1}`, narration: "", visual_description: "" }); renderBuilderChapters(); });
 
+    function populateArabicVoices() {
+      const sel = document.getElementById("voiceSelect");
+      if (!sel || !("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const arVoices = voices.filter(v => /^ar/i.test(v.lang));
+      const list = arVoices.length ? arVoices : voices;
+      sel.innerHTML = `<option value="">الصوت الافتراضي</option>` + list.map(v =>
+        `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`
+      ).join("");
+    }
+    if ("speechSynthesis" in window) {
+      populateArabicVoices();
+      window.speechSynthesis.onvoiceschanged = populateArabicVoices;
+    }
+
     initFiltersAndIndex();
     renderGrid();
+
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById("installAppBtn");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    if (!isStandalone && isIos && installAppBtn) {
+      installAppBtn.style.display = "inline-flex";
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installAppBtn) installAppBtn.style.display = "inline-flex";
+    });
+
+    if (installAppBtn) {
+      installAppBtn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          if (choice.outcome === "accepted") {
+            installAppBtn.style.display = "none";
+            showToast("تم بدء تثبيت التطبيق");
+          }
+          return;
+        }
+        if (isIos) {
+          showToast("من Safari اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية");
+        } else {
+          showToast("افتح قائمة المتصفح واختر تثبيت التطبيق");
+        }
+      });
+    }
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      if (installAppBtn) installAppBtn.style.display = "none";
+      showToast("تم تثبيت كوكب القيم على جهازك");
+    });
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", async () => {
         try {
           const regs = await navigator.serviceWorker.getRegistrations();
-          const swFlag = "kawkab_sw_reset_v32";
+          const swFlag = "kawkab_sw_reset_v33";
           if (!sessionStorage.getItem(swFlag) && regs.length) {
             sessionStorage.setItem(swFlag, "1");
             await Promise.all(regs.map(r => r.unregister()));
@@ -1734,7 +1840,7 @@
             location.reload();
             return;
           }
-          await navigator.serviceWorker.register("./sw.js?v=3.2");
+          await navigator.serviceWorker.register("./sw.js?v=3.3");
         } catch (_) {}
       });
     }
